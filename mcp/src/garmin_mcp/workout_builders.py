@@ -209,7 +209,7 @@ def _swim_target(cfg: dict) -> dict:
     return keys
 
 
-def _swim_end_condition(cfg: dict, kind: str, distance_multiple: int = 50) -> tuple[dict, float]:
+def _swim_end_condition(cfg: dict, kind: str, distance_multiple: int = 25) -> tuple[dict, float]:
     """Resolve a step's end condition to (endCondition dict, endConditionValue)."""
     if cfg.get("lap_button"):
         # GUARD: rests must be time-based. Lap-button rests are never allowed
@@ -238,8 +238,8 @@ def _swim_end_condition(cfg: dict, kind: str, distance_multiple: int = 50) -> tu
     if cfg.get("distance_m") is not None:
         dist = float(cfg["distance_m"])
         # GUARD: distances must be positive multiples of the athlete's multiple
-        # (athlete.toml -> swim.distance_multiple; 50 = can only stop at ONE wall,
-        # so every rep has to end back at the start: 4x75 -> 4x100).
+        # (athlete.toml -> swim.distance_multiple; default 25 = whole lengths. 50 if the
+        # swimmer can only stop at ONE wall, so every rep ends back at the start).
         if dist <= 0 or dist % distance_multiple != 0:
             raise ValueError(
                 f"distance_m must be a positive multiple of {distance_multiple} (got {dist}). "
@@ -282,7 +282,7 @@ def _auto_swim_description(cfg: dict, kind: str) -> str | None:
     return " ".join(parts) if parts else None
 
 
-def _build_swim_step(cfg: dict, step_order: int, distance_multiple: int = 50) -> dict:
+def _build_swim_step(cfg: dict, step_order: int, distance_multiple: int = 25) -> dict:
     """Build a single executable swim step (or rest step) DTO."""
     kind = cfg.get("kind", "interval")
     # GUARD: a swim "recovery" step records no distance (the watch treats it as rest).
@@ -365,7 +365,7 @@ def _build_swim_step(cfg: dict, step_order: int, distance_multiple: int = 50) ->
     return step
 
 
-def _build_swim_steps(steps: List[Dict[str, Any]], distance_multiple: int = 50) -> List[dict]:
+def _build_swim_steps(steps: List[Dict[str, Any]], distance_multiple: int = 25) -> List[dict]:
     """Recursively build a list of swim step / repeat-group DTOs.
 
     stepOrder restarts at 1 within each level (nested steps included), matching
@@ -405,7 +405,7 @@ def build_swim_json(
     steps: List[Dict[str, Any]],
     pool_length_m: float = 25.0,
     description: Optional[str] = None,
-    distance_multiple: int = 50,
+    distance_multiple: int = 25,
 ) -> dict:
     """Build the Garmin Connect JSON for a swimming workout.
 

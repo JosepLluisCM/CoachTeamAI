@@ -28,7 +28,7 @@ Una fila por **cada paso tal como aparece en la app**, incluidos Rest y grupos R
 
 - **Step** — etiqueta de la app: `Warm Up`, `Swim`, `Main`, `Rest`, `Cool Down`. Los grupos, como fila `Repeat N×` con los hijos indentados (`└`).
 - **Dist/Tiempo** — `350m` o `2:00`.
-- **Stroke** — `Free`, `Back`, `Fly`, `IM`, `Mixed`, `Choice` (nunca un estilo de `forbidden_strokes`). Rest → `-`.
+- **Stroke** — `Free`, `Back`, `Breast`, `Fly`, `IM`, `Mixed`, `Choice` (nunca un estilo de `forbidden_strokes`: la tabla lo marcaría con ⛔). Rest → `-`.
 - **Drill** — `Drill`, `Kick`, `Pull` o `-` (campo independiente del estilo).
 - **Equipment** — `Snorkel`, `Pull Buoy`, `Kickboard`, `Fins`, `Paddles` o `-` (**uno por paso**).
 - **Intensity** — ritmo `2:05 /100m`, o esfuerzo `Easy/Moderate/Hard/Very hard/Recovery/Ascending`, o `-`. **Solo una por paso.** (Con `css_offset`, mostrarlo tal como lo enseñe la app.)

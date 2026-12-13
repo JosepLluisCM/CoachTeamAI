@@ -9,7 +9,7 @@
 
 ## ⛔ Restricciones duras
 
-- (p. ej. "nunca braza — lesión del brazo derecho"). Lo que se pueda comprobar en código, también en `athlete.toml` → `[restrictions]`.
+- (p. ej. "nunca mariposa — lesión de hombro"). Lo que se pueda comprobar en código, también en `athlete.toml` → `[restrictions]`.
 
 ## 🗂️ Historial de molestias
 

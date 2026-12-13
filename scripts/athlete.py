@@ -37,7 +37,7 @@ def swim() -> dict:
     c = config(optional=True)
     s = c.get("swim", {})
     return {"pool_length_m": float(s.get("pool_length_m", 25)),
-            "distance_multiple": int(s.get("distance_multiple", 50)),
+            "distance_multiple": int(s.get("distance_multiple", 25)),
             "forbidden_strokes": set(c.get("restrictions", {}).get("forbidden_strokes", []))}
 
 

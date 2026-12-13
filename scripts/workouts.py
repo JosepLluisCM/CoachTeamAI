@@ -50,7 +50,7 @@ from garmin_mcp.workout_builders import (  # noqa: E402
 
 STEP_LABEL = {"warmup": "Warm Up", "cooldown": "Cool Down", "interval": "Swim", "main": "Main",
               "recovery": "Recovery", "rest": "Rest", "repeat": "Repeat"}
-STROKE = {"free": "Free", "freestyle": "Free", "backstroke": "Back", "breaststroke": "BREAST ⛔",
+STROKE = {"free": "Free", "freestyle": "Free", "backstroke": "Back", "breaststroke": "Breast",
           "butterfly": "Fly", "fly": "Fly", "im": "IM", "individual_medley": "IM", "mixed": "Mixed",
           "choice": "Choice", "any_stroke": "Choice", "drill": "Drill",
           "im_by_round": "IM by round", "reverse_im_by_round": "Reverse IM by round"}
@@ -135,6 +135,12 @@ def build(spec: dict) -> dict:
     return wo
 
 
+def stroke_label(key) -> str:
+    """Etiqueta de la app; ⛔ si es un estilo prohibido para este atleta (athlete.toml)."""
+    label = STROKE.get(key, "-")
+    return f"{label.upper()} ⛔" if key in athlete.swim()["forbidden_strokes"] else label
+
+
 def swim_strokes(steps: list[dict]) -> set[str]:
     """Estilos de todos los pasos de nado (repeats incluidos)."""
     out = set()
@@ -193,7 +199,7 @@ def rows(steps, depth=0, out=None, labels=STEP_LABEL):
         out.append({
             "step": pre + labels.get(key, key),
             "dur": "-" if is_rest else dur,
-            "stroke": STROKE.get((st.get("strokeType") or {}).get("strokeTypeKey"), "-"),
+            "stroke": stroke_label((st.get("strokeType") or {}).get("strokeTypeKey")),
             "drill": DRILL.get((st.get("drillType") or {}).get("drillTypeKey"), "-"),
             "equip": EQUIP.get((st.get("equipmentType") or {}).get("equipmentTypeKey"), "-"),
             "int": intensity(st),
@@ -504,8 +510,8 @@ def selftest() -> None:
     hp = html_page([swim], "x")
     assert '<div class="n">4 ×</div>' in hp and "descanso 0:30" in hp and "1000 m" in hp and "palas" in hp, hp
     try:
-        build({**swim, "steps": [{"kind": "main", "distance_m": 75, "stroke": "freestyle"}]})
-        raise AssertionError("debería fallar por distancia no múltiplo de 50")
+        build({**swim, "steps": [{"kind": "main", "distance_m": 60, "stroke": "freestyle"}]})
+        raise AssertionError("debería fallar por distancia no múltiplo")
     except ValueError:
         pass
     for kind in ("recovery",):  # el builder rechaza recovery en natación (no graba distancia)
@@ -621,7 +627,7 @@ def selftest_check(swim: dict, gym: dict) -> None:
         fails("no tiene hueco")
         week.write_text(wtext, encoding="utf-8")
         (rev / "specs" / f"{swim['name']}.json").write_text(
-            json.dumps({**swim, "steps": [{"kind": "main", "distance_m": 75, "stroke": "freestyle"}]}), encoding="utf-8")
+            json.dumps({**swim, "steps": [{"kind": "main", "distance_m": 60, "stroke": "freestyle"}]}), encoding="utf-8")
         fails(swim["name"])                                                   # guards del builder
     assert {r["area"] for r in roles()} >= {"health", "swim", "gym", "sports"}, "fichas reales de system/roles/"
 

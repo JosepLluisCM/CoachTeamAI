@@ -18,7 +18,7 @@ notes = ""                    # resumen de una línea; el detalle va en HEALTH.m
 
 [swim]
 pool_length_m = 25            # longitud de tu piscina habitual
-distance_multiple = 50        # las distancias de los entrenos, múltiplo de esto (50 si solo paras en un lado)
+distance_multiple = 25        # las distancias de los entrenos, múltiplo de esto (50 si solo puedes parar en un lado)
 
 [garmin]
 upload = true                 # false = este repo no sube nada a Garmin (solo lee); útil para pruebas en paralelo

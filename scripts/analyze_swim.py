@@ -26,8 +26,8 @@ def stroke_plan(folder):
     """Estilo planificado de cada vuelta (el paso del entreno, leído del FIT), o None si no hay entreno.
 
     El reloj adivina el estilo de cada largo y a veces falla: con palas o en drills apunta braza
-    o mariposa (2-oct: 11 largos de crol con palas como braza). La app enseña el estilo del paso
-    del entreno, que es lo que nadó el atleta: ese manda (3-oct). Sin entreno, manda el reloj.
+    o mariposa (p. ej. largos de crol con palas apuntados como braza). La app enseña el estilo del
+    paso del entreno, que es lo que nadó el atleta: ese manda. Sin entreno, manda el reloj.
     """
     import io
     import zipfile
@@ -108,7 +108,7 @@ def flag_split_lengths(lengths):
     return [i for i, d in enumerate(durations) if d < median * 0.5]
 
 
-MAX_DPS = 3.2      # m/brazada: el techo real del atleta ronda 2,6 (piscina, largo / brazadas por largo)
+MAX_DPS = 3.2      # m/brazada (piscina, largo / brazadas por largo): por encima no es nado real ni en élite
 MIN_PACE_S = 60    # s/100 m: más rápido que 1:00/100 no es nado real
 
 
@@ -209,7 +209,7 @@ def selftest():
     assert not impossible_session(2600, 55, 2.33, True)
     assert not impossible_session(4375, 81, None, False)
 
-    # Estilo: manda el paso del entreno (2-oct: crol con palas que el reloj vio como braza).
+    # Estilo: manda el paso del entreno (crol con palas que el reloj vio como braza).
     raw = {"lapDTOs": [
         {"swimStroke": "BREASTSTROKE", "lengthDTOs": [{"swimStroke": "BREASTSTROKE"}, {"swimStroke": None}]},
         {"swimStroke": "BREASTSTROKE"},  # sin entreno en esa vuelta (o aguas abiertas): manda el reloj
