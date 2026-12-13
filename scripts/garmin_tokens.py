@@ -100,6 +100,7 @@ def selftest() -> None:
 
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8")
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd in ("pack", "unpack"):
         print(f"garmin_tokens {cmd}: {sync(cmd)}")
