@@ -1,0 +1,11 @@
+# Lo tuyo: nunca al repo público (en tu copia privada, borra esta línea)
+athlete/
+
+# Secretos y tokens
+.env
+*token*.json
+*.session
+
+# Python
+__pycache__/
+.venv/
