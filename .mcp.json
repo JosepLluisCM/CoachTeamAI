@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "garmin": {
+      "command": "uv",
+      "args": ["run", "--directory", "mcp", "garmin-mcp"],
+      "env": {
+        "GARMINTOKENS": "${GARMINTOKENS:-}",
+        "GARMIN_DISABLED_TOOLS": "${GARMIN_DISABLED_TOOLS:-get_nutrition_daily_food_log,get_nutrition_daily_meals,get_nutrition_daily_settings,get_custom_foods,get_custom_food_serving_units,create_custom_food,update_custom_food,log_custom_food,log_food,delete_food_log,upsert_and_log,add_body_composition,set_blood_pressure,add_hydration_data,delete_weigh_ins,get_devices,get_device_last_used,get_device_settings,get_primary_training_device,get_device_solar_data,get_device_alarms}"
+      }
+    }
+  }
+}

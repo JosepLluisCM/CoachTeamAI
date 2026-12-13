@@ -112,7 +112,9 @@ Son **código**: si se violan, el build falla y no sube nada.
 
 | Regla | Error |
 |---|---|
-| `distance_m` no múltiplo del permitido | `distance_m must be a positive multiple of 50` (hoy fijo en 50; configurable en la fase 2) |
+| `distance_m` no múltiplo de `swim.distance_multiple` (`athlete.toml`) | `distance_m must be a positive multiple of N` |
+| Paso `recovery` (no graba distancia) | `'recovery' steps are not allowed in swim workouts` |
+| Estilo de `forbidden_strokes` (`athlete.toml`) | `estilo prohibido para este atleta` (en `scripts/workouts.py`) |
 | Rest con lap_button | `rest steps must be time-based` |
 | Drill/kick/pull sin description | `A 'drill' step needs an explicit description` |
 | Más de un objetivo de intensidad | `Set at most one intensity target per step` |

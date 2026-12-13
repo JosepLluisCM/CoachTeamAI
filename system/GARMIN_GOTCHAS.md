@@ -41,7 +41,7 @@
 
 ## Natación — construir entrenos
 
-- **Un paso `recovery` no graba distancia** (el reloj lo cuenta como descanso). Todo lo que se nada va como serie (`main`/`interval`); el descanso, como descanso. **El builder rechazará `recovery` en natación** (pendiente: fase 2 del plan).
+- **Un paso `recovery` no graba distancia** (el reloj lo cuenta como descanso). Todo lo que se nada va como serie (`main`/`interval`); el descanso, como descanso. **El builder rechaza `recovery` en natación** (guard en código).
 - **Objetivo de FC en natación:** se acepta al escribir pero **la app y el reloj lo ignoran**. Usar ritmo, esfuerzo u offset de CSS.
 - **El ritmo de natación es un valor único** (sin rango).
 - **Ritmo como intensidad del paso = pitido de pared:** el reloj pita en el momento en que tendría que estar tocando la pared a ese ritmo. **Llegar antes del pitido = vas rápido.** No es una alerta de "vas rápido/lento" (las **alertas de ritmo** son otra función del reloj). En la nota: *"llega a la pared con el pitido, no antes"*.
