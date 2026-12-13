@@ -1,0 +1,11 @@
+{
+ "sport": "strength",
+ "name": "AAAA_WeekXX_gym1",
+ "date": "AAAA-MM-DD",
+ "description": "Nota de sesion",
+ "exercises": [
+  {"kind": "warmup", "seconds": 300, "exercise": "ARM_CIRCLES", "note": "Movilidad"},
+  {"name": "Sentadilla", "category": "SQUAT", "exercise": "AIR_SQUAT", "sets": 2, "reps": 10, "rest_seconds": 60, "note": "Como sentarse en una silla"},
+  {"kind": "cooldown", "seconds": 240, "exercise": "STRETCH_SHOULDER", "note": "Estiramientos"}
+ ]
+}

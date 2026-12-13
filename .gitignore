@@ -1,5 +1,5 @@
 # Lo tuyo: nunca al repo público (en tu copia privada, borra esta línea)
-athlete/
+/athlete/
 
 # Secretos y tokens
 .env

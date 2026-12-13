@@ -1,0 +1,20 @@
+{
+ "sport": "swim",
+ "name": "AAAA_WeekXX_swim1",
+ "date": "AAAA-MM-DD",
+ "pool_length_m": 25,
+ "description": "1.000 m. Objetivo de la sesion en una linea.",
+ "steps": [
+  {"kind": "warmup", "distance_m": 300, "stroke": "freestyle", "effort": "easy",
+   "description": "Suave, respiracion cada 3."},
+  {"kind": "rest", "rest_seconds": 30},
+  {"kind": "repeat", "iterations": 4, "skip_last_rest": true, "steps": [
+   {"kind": "main", "distance_m": 100, "stroke": "freestyle", "effort": "moderate",
+    "description": "Ritmo sostenido, brazada larga."},
+   {"kind": "rest", "rest_seconds": 20}
+  ]},
+  {"kind": "rest", "rest_seconds": 60},
+  {"kind": "cooldown", "distance_m": 300, "stroke": "freestyle", "effort": "easy",
+   "description": "Suave, soltar."}
+ ]
+}

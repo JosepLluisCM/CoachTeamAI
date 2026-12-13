@@ -1,0 +1,29 @@
+# athlete.toml — configuración del atleta (la leen el entrenador y los scripts)
+# Copia esta carpeta (templates/athlete/) a athlete/ y rellena los valores.
+# Formato TOML: clave = valor; texto entre comillas; listas entre corchetes.
+
+name = ""                     # cómo quieres que te llamen
+timezone = "Europe/Madrid"    # zona horaria (lista: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
+data_start = "2026-01-01"     # primer día de datos de Garmin que se descargan (lo anterior se ignora)
+language = "es"               # idioma de los documentos y la conversación
+
+# Áreas activas = fichas de system/roles/ que se usan contigo (health y nutrition son transversales).
+# Un deporte sin ficha propia: se crea desde system/roles/_generic.md.
+areas = ["health", "swim", "gym", "sports", "nutrition"]
+priority = "swim"             # área prioritaria por defecto (el objetivo la puede cambiar)
+
+[restrictions]
+forbidden_strokes = []        # estilos de natación prohibidos, p. ej. ["breaststroke"]
+notes = ""                    # resumen de una línea; el detalle va en HEALTH.md
+
+[swim]
+pool_length_m = 25            # longitud de tu piscina habitual
+distance_multiple = 50        # las distancias de los entrenos, múltiplo de esto (50 si solo paras en un lado)
+
+[garmin]
+upload = true                 # false = este repo no sube nada a Garmin (solo lee); útil para pruebas en paralelo
+
+[calendar]
+name = ""                     # calendario de Google dedicado (vacío = sin calendario)
+id = ""                       # su id (lo da el conector de Google Calendar)
+write = true                  # false = este repo no crea ni cambia eventos (solo lee)
