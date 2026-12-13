@@ -88,7 +88,7 @@
 ## MCP: despliegue y configuración
 
 - **Claude Code:** `.mcp.json` en la raíz → `uv run --directory mcp garmin-mcp` (ruta relativa: funciona en el PC y en la nube).
-- **Tokens:** variable `GARMINTOKENS` (ruta al fichero o JSON en línea). Fuera de git siempre; en la nube, cifrados (ver el plan de despliegue).
+- **Tokens:** variable `GARMINTOKENS` (carpeta; por defecto `~/.garminconnect`). En claro, nunca a git. Para la nube viajan **cifrados** en el repo privado: `athlete/garmin_tokens.enc`, clave en la variable `GARMIN_TOKENS_KEY` (entorno de la nube, nunca en el repo). Los hooks lo hacen solos: al empezar la sesión `scripts/garmin_tokens.py unpack`, al acabar cada turno `pack`; **gana siempre el más nuevo** (caducidad del token), así una copia vieja nunca pisa la buena. Si `pack` lo cambia, va en el commit de la sesión.
 - **Filtro de herramientas:** `GARMIN_DISABLED_TOOLS` (lista negra) o `GARMIN_ENABLED_TOOLS` (lista blanca, tiene prioridad), nombres separados por comas, en el `env` del servidor. Las herramientas de borrado siguen activas a propósito (solo se usan si el atleta lo pide).
 - `python-dotenv` es dependencia pero `load_dotenv()` está **comentado** en `mcp/src/garmin_mcp/__init__.py`: un `.env` no se carga solo.
 - **Empaquetado `.dxt`: aparcado y desfasado.** Replantear antes de empaquetar.
@@ -98,4 +98,4 @@
 - Garmin bloquea por huella TLS (Cloudflare); `garminconnect` 0.3.x lo esquiva con `curl_cffi`. **Si falla el login, lo primero es subir la versión de `garminconnect`** en `mcp/pyproject.toml` (Python ≥3.12).
 - **Tokens:** el de acceso dura ~30 h; la llave de renovación (`refresh_token`), **30 días**, y **rota en cada renovación** → hay que guardar la nueva cada vez y renovar al menos una vez cada <30 días (si no, toca login con contraseña).
 - **Login con contraseña = lo que Garmin limita** (429 *IP rate limited*). Un intento, sin bucles; ante un 429, parar y esperar horas. Funciona también desde centros de datos (nube de Anthropic), igual que la renovación.
-- **Un juego de tokens por sitio** (PC, nube): no compartir ni rotar el mismo desde dos sitios.
+- **Un solo juego de tokens, una sesión a la vez:** el que viaja con el repo. Dos sesiones a la vez (PC y nube) renuevan cada una por su lado y una se queda con un token muerto → login con contraseña. Un PC sin `GARMIN_TOKENS_KEY` usa su propio juego, aparte.

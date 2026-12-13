@@ -1,5 +1,16 @@
 {
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$GARMIN_TOKENS_KEY\" ] && cd \"$CLAUDE_PROJECT_DIR\" && uv run -q --project mcp python scripts/garmin_tokens.py unpack || true",
+            "timeout": 300
+          }
+        ]
+      }
+    ],
     "PostToolUse": [
       {
         "matcher": "Write|Edit",
@@ -19,6 +30,11 @@
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/fix_eol.py\" --all >/dev/null 2>&1 || python \"$CLAUDE_PROJECT_DIR/scripts/fix_eol.py\" --all >/dev/null 2>&1 || true",
             "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "[ -n \"$GARMIN_TOKENS_KEY\" ] && cd \"$CLAUDE_PROJECT_DIR\" && uv run -q --project mcp python scripts/garmin_tokens.py pack || true",
+            "timeout": 60
           }
         ]
       }

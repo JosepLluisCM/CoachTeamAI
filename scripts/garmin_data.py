@@ -154,7 +154,7 @@ def call(fn, errors: list, label: str):
 def login():
     from garminconnect import Garmin
     g = Garmin()
-    g.login(os.path.expanduser(os.environ.get("GARMINTOKENS", "~/.garminconnect")))
+    g.login(os.path.expanduser(os.environ.get("GARMINTOKENS") or "~/.garminconnect"))
     return g
 
 

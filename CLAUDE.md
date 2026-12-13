@@ -46,5 +46,5 @@ Antes de **cualquier** entreno, consulta de datos o decisión de planificación,
 | Natación solo con `create_swim_workout`; distancias múltiplo del permitido; drills con nota rica; descansos por tiempo; una intensidad por paso; nota de sesión | **Código** (el builder falla) |
 | "Recuerda X" → escribirlo en el doc que toque | `system/CONVENTIONS.md` §1 |
 | No mezclar áreas: ritual de cambio de rol, ficha releída, cabecera de rol, entre áreas solo lo escrito | `system/TEAM.md` §3 + **Código** (`workouts.py check`) |
-| Secretos (tokens de Garmin, claves) **nunca a git** | `.gitignore` |
+| Secretos (tokens de Garmin, claves) **nunca a git en claro**; el token, solo cifrado (`athlete/garmin_tokens.enc`) y la clave fuera del repo | `.gitignore` + `scripts/garmin_tokens.py` |
 | Commit + push al acabar cada fase (en la nube la máquina se recicla) | `system/TEAM.md` §3 |

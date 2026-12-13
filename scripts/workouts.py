@@ -419,7 +419,7 @@ def check_review(folder, role_dir: Path = ROLES) -> list[str]:
 def login():
     from garminconnect import Garmin
     g = Garmin()
-    g.login(os.path.expanduser(os.environ.get("GARMINTOKENS", "~/.garminconnect")))
+    g.login(os.path.expanduser(os.environ.get("GARMINTOKENS") or "~/.garminconnect"))
     return g
 
 

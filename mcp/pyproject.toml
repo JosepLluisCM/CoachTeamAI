@@ -17,6 +17,7 @@ dependencies = [
     "mcp>=1.28.1,<2",
     "fitparse>=1.2.0",
     "tzdata>=2026.6",
+    "cryptography>=50.0.0",
 ]
 
 [project.scripts]
