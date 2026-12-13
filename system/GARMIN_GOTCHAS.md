@@ -29,6 +29,7 @@
 - **Largos imposibles:** un largo de 25–100 m en 1–3 s no existe (salto de distancia). `analyze_swim.py` los marca; **verificar tiempos por largo antes de dar metros por buenos**. Ensucian cualquier curva de mejores ritmos.
 - **Largos partidos:** un largo con muchas menos brazadas que la mediana puede ser medio largo partido en dos. `analyze_swim.py` los marca.
 - **Vueltas cortas y rápidas = posible pulsación accidental del botón**; no darlas por buenas.
+- **Paso cerrado en ~0,1 s justo al acabar un descanso por tiempo = doble pulsación fantasma del reloj** (visto en un FR265S; nadie pulsa dos veces tan rápido). Se descarta en el análisis y **no se le pide al atleta que cambie cómo pulsa**.
 - **Sesiones imposibles** (modo piscina iniciado sin querer): regla `impossible_session` en `analyze_swim.py` — **DPS > 3,2 en piscina o ritmo más rápido que 1:00/100 m**. El informe la avisa y queda fuera de los gráficos. **La borra el atleta en Garmin** (nosotros nunca); el siguiente sync la quita de `athlete/data/`.
 - **Cortar un entreno a medias:** parar la actividad y guardar. Pasar los pasos restantes con el botón hace que el reloj apunte metros que no se nadaron (en un drill apunta la distancia del plan).
 - **Longitud de piscina:** **brazadas/largo = brazadas / longitud del vaso; DPS = longitud / brazadas.** En 25 m la DPS sale **inflada** (el doble de impulsos de pared): no comparar directamente con datos de 50 m.

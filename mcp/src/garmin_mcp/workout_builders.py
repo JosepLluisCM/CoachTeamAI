@@ -726,7 +726,8 @@ def build_strength_json(
       goes to the description), "sets": 3, "reps": 8 | "seconds": 30,
       "rest_seconds": 60, "weight_kg": 12.5 (optional), "note": "..." (optional)}
     - a timed block: {"kind": "warmup" | "cooldown", "seconds": 300, "exercise": "ARM_CIRCLES"
-      (required; category defaults to "WARM_UP"), "note": "..."}
+      (required; category defaults to "WARM_UP"), "note": "...", "rest_seconds": 120 (optional
+      rest step after the block)}
 
     When "sets" > 1 the exercise is a RepeatGroupDTO iterated that many times
     (work + rest per set), so Garmin shows the real set count.
@@ -751,6 +752,10 @@ def build_strength_json(
             block = _time_step(kind, seconds, ex.get("note"))
             block["category"], block["exerciseName"] = category, exercise
             steps.append(block)
+            # Optional rest after a timed block (e.g. time to fetch the gear for the first exercise).
+            if int(ex.get("rest_seconds") or 0) > 0:
+                rest = int(ex["rest_seconds"])
+                steps.append(_time_step("rest", rest, f"Rest {rest}s"))
             continue
 
         category, exercise = _strength_ids(ex)

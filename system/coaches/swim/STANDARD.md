@@ -63,6 +63,7 @@ Los metros concretos de cada parte los fija `athlete/coaches/swim/PREFERENCES.md
   - Drill real → `drill_type` + **nota rica: nombre + objetivo + en qué fijarse** (guard en código).
   - Drill con material → las dos cosas.
   - **Material con propósito → nota corta del porqué, y nombrarlo al principio.**
+  - **Ponerse o quitarse material pide tiempo:** ≥1:00 de descanso antes del paso; el drill con material va donde ese material ya está puesto, o con 2×50 como mínimo (nunca 1×50 suelto con material).
 - **Sin comentarios redundantes**: la nota explica el *cómo*, no repite lo que ya muestra la estructura.
 - **Un solo objetivo de intensidad por paso**; si hay ritmo, el esfuerzo va en la nota (guard en código).
 - **Intensidad anclada al CSS** con `css_offset` (CSS en `athlete/HEALTH.md`). En calentamiento, drills y vuelta a la calma, mejor esfuerzo (`easy`) que ritmo.

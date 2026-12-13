@@ -59,6 +59,9 @@
 - **Con ejercicios nuevos, la guía y el método para elegir peso van con las tablas.**
 - **Si una semana sale a cero por algo que no es físico**, proponer pronto reabrir el objetivo en vez de reprogramar lo mismo.
 - **Lo que trae en bloque (notas, mensajes) se pasa literal al diario** al abrir la sesión: no se le vuelve a preguntar.
+- **Lo que el atleta ya explicó no se le vuelve a explicar ni a preguntar**: antes de hablar de algo, buscarlo en sus docs.
+- **Un comentario sobre un entreno se contesta con el porqué del estándar; el estándar solo cambia si el atleta lo decide.** Cambiarlo todo con cada comentario hace perder el criterio.
+- **Antes de afirmar algo del historial** ("lleva 2 semanas sin hacerse"), **contarlo en `athlete/data/`.**
 
 ## Método y sistema
 
@@ -70,6 +73,7 @@
 - **Al rellenar un fichero de área, editar las secciones vacías existentes**, no añadir otras (el `check` lo para).
 - **El repo es la fuente única; la memoria solo apunta** — memoria y docs desincronizados dieron datos falsos.
 - **Convenciones que se rompen sin querer → en código** (nombres, guards del builder).
+- **Si la suma de la nota no cuadra con el entreno, se corrige la nota; nunca se alarga un bloque** para cuadrarla (es relleno). Si faltan metros, otra parte corta y distinta.
 - **Mientras se diseña, esperar un "hazlo" explícito** para cada cambio.
 - **Ficheros largos: una sección "estado actual" arriba.**
 - **Al mover algo, copiar la carpeta real** (no solo lo que hay en git) y comparar con `diff`; revisar todas las configuraciones que apuntan a ella.

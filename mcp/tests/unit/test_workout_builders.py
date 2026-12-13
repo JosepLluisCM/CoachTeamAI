@@ -206,6 +206,16 @@ def test_strength_weight_and_timed_blocks():
     assert result["description"] == "Strength: 1 exercises"
 
 
+def test_strength_rest_after_warmup():
+    result = build_strength_json("W", [
+        {"kind": "warmup", "seconds": 300, "exercise": "ARM_CIRCLES", "rest_seconds": 120},
+        {"name": "Remo", "category": "ROW", "exercise": "DUMBBELL_ROW", "reps": 10},
+    ])
+    steps = result["workoutSegments"][0]["workoutSteps"]
+    assert [s["stepType"]["stepTypeKey"] for s in steps] == ["warmup", "rest", "interval"]
+    assert steps[1]["endConditionValue"] == 120.0
+
+
 def test_strength_requires_valid_category():
     for bad in (None, "", "   ", 5, "UNASSIGNED", "OTHER", "PULLUP"):
         ex = {"name": "X", "reps": 1}
