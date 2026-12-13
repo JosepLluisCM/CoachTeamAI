@@ -1,0 +1,12 @@
+# Finales de línea: SIEMPRE LF en este repo (en disco y en git), sea cual sea core.autocrlf.
+# Motivo: el git de Windows convierte a CRLF y los scripts/ediciones escriben LF → ficheros mezclados.
+* text=auto eol=lf
+
+# Binarios: nunca tocar
+*.zip   binary
+*.dxt   binary
+*.fit   binary
+*.png   binary
+*.jpg   binary
+*.pdf   binary
+*.gz    binary
