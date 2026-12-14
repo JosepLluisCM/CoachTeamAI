@@ -1,6 +1,6 @@
 # LOG — Nutrición
 
-> Registro de las **consultas** (`extra-session`) de esta área (ficha: `system/roles/nutrition.md`). La revisión lo lee en la fase 0.
+> Registro de las **consultas** (`ctai-consult`) de esta área (ficha: `system/roles/nutrition.md`). La revisión lo lee en la fase 0.
 > Lo más reciente, arriba.
 
 ## AAAA-MM-DD — <tema>

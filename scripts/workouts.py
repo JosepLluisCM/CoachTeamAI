@@ -13,7 +13,6 @@ Spec (JSON), un entreno por fichero:
 
 Uso (desde la raíz del repo; --project usa el entorno del MCP sin cambiar de carpeta):
   uv run --project mcp python scripts/workouts.py table   <spec.json> [...]   # valida + tabla markdown
-  uv run --project mcp python scripts/workouts.py html    <spec.json> [...] --out <f.html> [--title T]  # vista legible para el atleta
   uv run --project mcp python scripts/workouts.py check   athlete/reviews/<fecha>/  # revisión entera (TEAM.md §4)
   uv run --project mcp python scripts/workouts.py upload  <spec.json> [...] --yes
   uv run --project mcp python scripts/workouts.py selftest
@@ -36,7 +35,6 @@ import os
 import re
 import sys
 import time
-from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -76,7 +74,7 @@ def check_name(spec: dict) -> None:
     name = spec["name"]
     if name.startswith("TEST_"):  # solo pruebas del pipeline (se borran a mano tras revisarlas)
         return
-    mm = re.fullmatch(r"MIN_([a-z]+)", name)  # día mínimo del objetivo "Rutina": fijo, guardado sin fecha
+    mm = re.fullmatch(r"MIN_([a-z]+)", name)  # día mínimo de un objetivo: fijo, guardado sin fecha
     if mm:
         if mm[1] not in NAME_SPORT.get(spec["sport"], set()):
             raise ValueError(f"'{name}': el deporte '{mm[1]}' no vale para un entreno {spec['sport']}")
@@ -268,57 +266,6 @@ ES = {"Free": "crol", "Back": "espalda", "Fly": "mariposa", "IM": "estilos", "Mi
       "Recovery": "recuperación"}
 KIND = {"warmup": "Calentamiento", "main": "Principal", "cooldown": "Vuelta a la calma"}
 DAYS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
-HTML_CSS = """
-.wo { border:1px solid var(--line); border-radius:12px; padding:16px; margin:24px 0; }
-.wo h2 { margin:0; border:0; font-size:1.25em; } .meta { color:var(--muted); margin:.2em 0 .6em; }
-.goal { font-size:1.1em; font-weight:600; margin:.4em 0 1em; }
-.st { padding:6px 0 6px 10px; border-left:4px solid var(--line); margin:4px 0; }
-.st.warmup { border-color:#3b82c4; } .st.main { border-color:#e07a1f; } .st.cooldown { border-color:#2e9d5b; }
-.st b { font-size:1.05em; } .tag { display:inline-block; font-size:.8em; padding:0 6px; border-radius:6px;
-  background:var(--head); margin-left:4px; } .tag.k { font-weight:600; } .note { color:var(--muted); font-size:.92em; }
-.rest { color:var(--muted); font-size:.85em; padding:2px 0 2px 14px; }
-.rep { border:1px dashed var(--line); border-radius:8px; padding:6px 10px; margin:8px 0; }
-.rep > .n { font-weight:700; color:var(--accent); }
-"""
-
-
-def html_steps(steps, sport: str) -> str:
-    out = []
-    for st in steps:
-        if st.get("type") == "RepeatGroupDTO":
-            out.append(f'<div class="rep"><div class="n">{st.get("numberOfIterations")} ×</div>'
-                       f'{html_steps(st.get("workoutSteps", []), sport)}</div>')
-            continue
-        r = rows([st])[0]
-        if r["rest"] != "-":
-            out.append(f'<div class="rest">⏸ descanso {r["rest"]}</div>')
-            continue
-        key = (st.get("stepType") or {}).get("stepTypeKey")
-        what = ES.get(r["stroke"], "") if sport == "swim" else escape(r["exercise"])
-        tags = [f'<span class="tag k">{KIND[key]}</span>'] if key in KIND else []
-        tags += [f'<span class="tag">{ES.get(v, v)}</span>' for v in (r["drill"], r["equip"], r["int"]) if v != "-"]
-        note = "" if r["note"] == "-" else f'<div class="note">{escape(r["note"])}</div>'
-        out.append(f'<div class="st {key}"><b>{r["dur"]}</b> {what}{"".join(tags)}{note}</div>')
-    return "".join(out)
-
-
-def html_page(specs: list[dict], title: str) -> str:
-    from md_to_html import CSS  # mismo estilo que los planes
-    cards = []
-    for spec in specs:
-        wo = build(spec)
-        steps = wo["workoutSegments"][0]["workoutSteps"]
-        d = dt.date.fromisoformat(spec["date"]) if spec.get("date") else None
-        meta = [f"{DAYS[d.weekday()]} {d.day}" if d else "sin fecha"]
-        if spec["sport"] == "swim":
-            meta += [f"{swim_distance(steps)} m", "material: " + (", ".join(ES.get(e, e) for e in sorted(equipment_used(steps))) or "ninguno")]
-        cards.append(f'<div class="wo"><h2>{escape(wo["workoutName"])}</h2><div class="meta">{" · ".join(meta)}</div>'
-                     f'<div class="goal">{escape(wo.get("description", ""))}</div>{html_steps(steps, spec["sport"])}</div>')
-    return (f'<!doctype html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n'
-            f'<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{escape(title)}</title>\n'
-            f'<style>{CSS}{HTML_CSS}</style>\n</head>\n<body>\n<h1>{escape(title)}</h1>\n{"".join(cards)}\n</body>\n</html>\n')
-
-
 # Revisión entera (system/TEAM.md §3-§4)
 SECTIONS = ["Análisis", "Conversación", "Límites o necesidades", "Entrenos", "Resumen ejecutivo"]
 
@@ -507,8 +454,6 @@ def selftest() -> None:
     except ValueError:
         pass
     build({**swim, "description": "1.000 m. Prueba"})
-    hp = html_page([swim], "x")
-    assert '<div class="n">4 ×</div>' in hp and "descanso 0:30" in hp and "1000 m" in hp and "palas" in hp, hp
     try:
         build({**swim, "steps": [{"kind": "main", "distance_m": 60, "stroke": "freestyle"}]})
         raise AssertionError("debería fallar por distancia no múltiplo")
@@ -637,8 +582,6 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     t = sub.add_parser("table"); t.add_argument("specs", nargs="+")
-    h = sub.add_parser("html"); h.add_argument("specs", nargs="+"); h.add_argument("--out", required=True)
-    h.add_argument("--title", default="Entrenos")
     u = sub.add_parser("upload"); u.add_argument("specs", nargs="+"); u.add_argument("--yes", action="store_true")
     c = sub.add_parser("check"); c.add_argument("review")
     sub.add_parser("selftest")
@@ -652,12 +595,6 @@ def main() -> int:
         check_batch(specs)
         for spec in specs:
             print(table(spec, build(spec)))
-        return 0
-    if a.cmd == "html":
-        specs = [load(path) for path in a.specs]
-        check_batch(specs)
-        Path(a.out).write_text(html_page(specs, a.title), encoding="utf-8", newline="\n")
-        print(a.out)
         return 0
     if a.cmd == "upload":
         return upload(a.specs, a.yes)

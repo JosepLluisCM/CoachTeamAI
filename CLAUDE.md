@@ -22,15 +22,15 @@ Antes de **cualquier** entreno, consulta de datos o decisión de planificación,
 6. Natación: `system/coaches/swim/STANDARD.md` + `athlete/coaches/swim/PREFERENCES.md` + `mcp/docs/SWIM_MAPPINGS.md`.
 7. Datos de Garmin: `system/GARMIN_GOTCHAS.md` + `athlete/WATCH.md`.
 
-**Si no existe `athlete/`**: es un atleta nuevo → skill `goal-setup` (la crea desde `templates/athlete/`).
+**Si no existe `athlete/`**: falta la puesta en marcha técnica, que hace el atleta por su cuenta (desde `templates/athlete/`). Díselo y para: ninguna skill la hace.
 
 ## Sesiones → skills
 
-- **`goal-setup`** — crear un objetivo (y poner en marcha a un atleta nuevo) · **`goal-review`** — revisión y planificación periódica · **`extra-session`** — consulta de un área. Detalle en `system/TEAM.md` §2.
-- **`actualizar-sistema`** — traer a la copia privada las mejoras del repo público · **`proponer-mejora`** — llevar al público una mejora hecha en la copia privada (sin nada personal).
+- **`ctai-setup`** — definir (o reabrir) el objetivo · **`ctai-review`** — revisión y planificación periódica (⚡ rápida · 🗣️ normal · 🔍 completa; la elige el atleta) · **`ctai-consult`** — consulta de un área. Detalle en `system/TEAM.md` §2.
+- **`ctai-update`** — traer a la copia privada las mejoras del repo público · **`ctai-contribute`** — llevar al público una mejora hecha en la copia privada (sin nada personal).
 - Scripts, desde la raíz: `uv run --project mcp python scripts/<script>.py …`.
 
-**Para en cada fase y pregunta — nunca supone por el atleta.** Al cerrar: ampliar `athlete/LEARNINGS.md`, `athlete/LESSONS.md` y `athlete/goals/GOALS.md`.
+**Para en cada fase y pregunta — nunca supone por el atleta.** (En `ctai-review`, cuántas paradas hay lo fija el modo que elige él; en todos, OK explícito antes de subir.) Al cerrar: ampliar `athlete/LEARNINGS.md`, `athlete/LESSONS.md` y `athlete/goals/GOALS.md`.
 
 ## Reglas duras
 
@@ -47,4 +47,5 @@ Antes de **cualquier** entreno, consulta de datos o decisión de planificación,
 | "Recuerda X" → escribirlo en el doc que toque | `system/CONVENTIONS.md` §1 |
 | No mezclar áreas: ritual de cambio de rol, ficha releída, cabecera de rol, entre áreas solo lo escrito | `system/TEAM.md` §3 + **Código** (`workouts.py check`) |
 | Secretos (tokens de Garmin, claves) **nunca a git en claro**; el token, solo cifrado (`athlete/garmin_tokens.enc`) y la clave fuera del repo | `.gitignore` + `scripts/garmin_tokens.py` |
-| Commit + push al acabar cada fase (en la nube la máquina se recicla) | `system/TEAM.md` §3 |
+| **Siempre en `main`:** al empezar, `git checkout main && git pull`; commit + push **a `main`** al acabar cada fase (en la nube la máquina se recicla). Nada de ramas `claude/…`: este permiso del atleta es permanente | `system/TEAM.md` §3 |
+| **Una sola sesión a la vez** (nube, PC o tarea programada): dos sesiones renuevan el token de Garmin cada una por su lado y una se queda con la llave muerta | `system/GARMIN_GOTCHAS.md` + hook `pack --push` (el token renovado sube solo a `main`) |

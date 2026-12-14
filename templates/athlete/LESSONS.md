@@ -1,7 +1,7 @@
 # Lessons — registro de errores del proceso con este atleta
 
 > Registro **fechado** de los errores del entrenador y la regla que salió. Lo más reciente, arriba.
-> Si la regla sirve a cualquier atleta, se sube destilada a `system/LESSONS.md` (`proponer-mejora`).
+> Si la regla sirve a cualquier atleta, se sube destilada a `system/LESSONS.md` (`ctai-contribute`).
 
 ## AAAA-MM-DD — <qué pasó>
 

@@ -11,8 +11,9 @@ Uso (desde la raíz del repo, con el entorno del MCP):
     python scripts/garmin_data.py selftest
 
 sync es incremental: sin --since, vuelve a bajar los últimos REFETCH_DAYS días
-(Garmin completa sueño/HRV tarde) desde la última sincronización. Las actividades
-ya descargadas completas no se vuelven a pedir.
+(Garmin completa sueño/HRV tarde) desde la última sincronización, y el peso de los
+últimos WEIGHT_REFETCH_DAYS (las pesadas se suben días después con fecha atrasada).
+Las actividades ya descargadas completas no se vuelven a pedir.
 """
 
 import argparse
@@ -35,6 +36,8 @@ RAW = DATA / "raw"
 NORM = DATA / "normalized"
 STATE = DATA / "state.json"
 REFETCH_DAYS = 3          # ponytail: re-descarga fija de 3 días; subirla si Garmin tarda más en consolidar
+WEIGHT_REFETCH_DAYS = 14  # pesadas subidas con fecha atrasada (2 llamadas/día extra, solo peso)
+WEIGHT_FILES = ("weigh_ins", "body_composition")
 PAUSE = 0.3               # pausa entre llamadas para no provocar 429
 MAX_PRUNE = 3            # como mucho se quitan 3 actividades por sync; más de golpe = fallo de Garmin, no se toca nada
 TZ = None                 # zona horaria forzada (solo selftest); si no, la de athlete.toml
@@ -122,8 +125,12 @@ def load_state() -> dict:
     return json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
 
 
+STATE_KEYS = ("last_day", "last_run", "last_errors")  # lo demás son restos de versiones viejas: fuera
+
+
 def save_state(state: dict) -> None:
     STATE.parent.mkdir(parents=True, exist_ok=True)
+    state = {k: state[k] for k in STATE_KEYS if k in state}
     STATE.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 
@@ -195,6 +202,14 @@ def sync(since: str | None, until: str | None) -> int:
             if ok:
                 write_json(out / f"{name}.json", res)
         print(f"  día {d}")
+
+    # 1b) peso con fecha atrasada: el atleta sube a veces la pesada días después (GARMIN_GOTCHAS)
+    for day in days(max(end - dt.timedelta(days=WEIGHT_REFETCH_DAYS), dt.date.fromisoformat(athlete.first_day())), start - dt.timedelta(days=1)):
+        d = day.isoformat()
+        for name in WEIGHT_FILES:
+            ok, res = call(lambda: DAILY[name](g, d), errors, f"daily {d} {name}")
+            if ok:
+                write_json(RAW / "daily" / d[:4] / d / f"{name}.json", res)
 
     # 2) actividades (lista del rango + detalle de cada una)
     ok, acts = call(lambda: g.get_activities_by_date(start.isoformat(), end.isoformat()), errors, "activities list")
@@ -361,6 +376,8 @@ def selftest() -> None:
         row = activity_row(act)
         globals()["ROOT"] = ROOT_BAK
         assert row["pace_100m"] == "1:51.0", row["pace_100m"]
+        save_state({"last_day": "2026-09-15", "intervals_last": "2026-09-01"})
+        assert load_state() == {"last_day": "2026-09-15"}  # restos viejos fuera
     assert to_prune({"1", "2"}, {"1", "2", "3"}) == []
     assert to_prune({"1", "2"}, {"1"}) == ["2"]           # borrada en Garmin
     assert to_prune({"1", "2"}, set()) is None            # Garmin devuelve vacío: no borrar

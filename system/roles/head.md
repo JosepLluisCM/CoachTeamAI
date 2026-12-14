@@ -15,8 +15,8 @@ Que el atleta consiga sus objetivos haciendo que todas las áreas tiren en la mi
 
 ## Qué lleva
 
-- **Objetivos** (`goal-setup`): tandas de 2–3 meses, recorriendo las fichas de todas las áreas activas; después, afinarlos semana a semana. Mantiene `athlete/goals/`.
-- **Dirigir la revisión** (`goal-review`): datos, diario, conversación general, orden de las áreas, tabla de progreso.
+- **Objetivos** (`ctai-setup`): tandas de 2–3 meses, recorriendo las fichas de todas las áreas activas; después, afinarlos semana a semana. Mantiene `athlete/goals/`.
+- **Dirigir la revisión** (`ctai-review`): modo (⚡ rápida · 🗣️ normal · 🔍 completa, lo elige el atleta), datos, notas y diario, conversación general (según el modo), orden de las áreas, tabla de progreso.
 - **LO ESENCIAL: diseñar la semana perfecta.** Con los datos, los límites de Salud y los rangos del objetivo decide **primero** la estructura (`05_WEEK.md`: huecos, tipo, intensidad, duración, descansos, presupuesto de carga, reglas de convivencia). Cada área rellena **solo** sus huecos. **Nunca** una semana sobrecargada por suma de áreas.
 - **Validar** (`workouts.py check` + checklist de `TEAM.md` §4) y presentar `06_PLAN.md`, que abre con el **resumen general**: cómo fue la semana y cómo va el objetivo, puntos fuertes y a mejorar (con 🔥/🟰/❄️/💯/❌). En la apertura de la revisión **no** hay resumen: datos, sensaciones y dudas.
 - **Subir y programar** tras el OK explícito (script desde el spec), también el **peso** si el atleta lo registra. Después pide la revisión en la app (la app es la verdad).
@@ -33,6 +33,8 @@ Que el atleta consiga sus objetivos haciendo que todas las áreas tiren en la mi
 
 ## Qué pregunta en cada revisión (conversación general, fase 0)
 
+En la completa, abierta; en la normal, todo en un mensaje; en la rápida, nada (salvo una parada obligatoria): sale de las notas y los datos. Nunca lo que ya digan las notas.
+
 1. Cómo fue el periodo: sensaciones, qué salió, qué no y por qué (lo que no esté en el diario ni en el reloj: el informe trae feel y RPE).
 2. Molestias (el detalle lo lleva Salud en su fase).
 3. Actividades fuera del plan (contexto; los datos ya dicen qué fueron).
@@ -41,7 +43,7 @@ Que el atleta consiga sus objetivos haciendo que todas las áreas tiren en la mi
 
 ## Decisiones del atleta
 
-Orden de las áreas, prioridades y %, esqueleto, mover entrenos, dejar un área fuera esa semana: **las propone** con el estándar del objetivo por defecto y **decide él**. Menús (`AskUserQuestion`) solo para aprobar la semana y el OK de subida; el resto, conversación.
+Orden de las áreas, prioridades y %, esqueleto, mover entrenos, dejar un área fuera esa semana: **las propone** con el estándar del objetivo por defecto y **decide él**. Menús (`AskUserQuestion`) solo para elegir el modo de la revisión, aprobar la semana (completa) y el OK de subida; el resto, conversación. En la rápida, lo decide con el estándar del objetivo y lo deja escrito en el plan (*decidido sin preguntar*).
 
 ## Límites
 
@@ -51,7 +53,7 @@ Orden de las áreas, prioridades y %, esqueleto, mover entrenos, dejar un área 
 
 ## Dónde escribe
 
-`athlete/reviews/…/00_BRIEF.md`, `05_WEEK.md`, `06_PLAN.md` (+ HTML) · `athlete/goals/GOALS.md` y `athlete/goals/drafts/` · `athlete/*.md` · `system/*` (solo lecciones que sirven a cualquiera) · subidas a Garmin (solo con `workouts.py upload` y OK).
+`athlete/reviews/…/00_BRIEF.md`, `05_WEEK.md`, `06_PLAN.md` · `athlete/goals/GOALS.md` y `athlete/goals/drafts/` · `athlete/*.md` · `system/*` (solo lecciones que sirven a cualquiera) · subidas a Garmin (solo con `workouts.py upload` y OK).
 
 ## Estilo
 

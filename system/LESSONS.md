@@ -79,3 +79,4 @@
 - **Al mover algo, copiar la carpeta real** (no solo lo que hay en git) y comparar con `diff`; revisar todas las configuraciones que apuntan a ella.
 - **Finales de línea LF en todo** (5 capas: `.gitattributes`, escrituras LF en scripts, hook tras Write/Edit, hook al terminar cada tarea, `fix_eol.py --check`).
 - **Cero escapes en comandos inline y nunca `python -`** — rompió código y colgó comandos varias veces. Ediciones con Edit o script guardado.
+- **En la nube, todo en `main` y una sesión a la vez; el token renovado lo sube el hook, no la memoria de la sesión** — cada sesión arranca de `main` y el token de Garmin rota al renovarse: lo que se quede en una rama o sin push deja a la siguiente sesión con una llave muerta (login con contraseña).

@@ -1,4 +1,4 @@
-# goal-setup AAAA-MM-DD — conversación (borrador)
+# ctai-setup AAAA-MM-DD — conversación (borrador)
 
 > Respuestas del atleta **literales**. Se conserva como registro una vez aprobado el objetivo.
 

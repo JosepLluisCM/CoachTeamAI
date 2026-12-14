@@ -29,15 +29,15 @@
   3. Si usa un deporte o sufijo de nombre nuevo, añadirlo en `scripts/workouts.py` (`NAME_SPORT`) y en `CONVENTIONS.md` §3.
   4. Activarla en `athlete/athlete.toml`.
 
-  Con eso aparece sola en `goal-review`, `goal-setup`, `extra-session` y en el `check`. Las skills no se tocan. Si el área sirve a otros atletas, "proponer mejora" la sube al repo público.
+  Con eso aparece sola en `ctai-review`, `ctai-setup`, `ctai-consult` y en el `check`. Las skills no se tocan. Si el área sirve a otros atletas, `ctai-contribute` la sube al repo público.
 
 ## 2. Los 3 tipos de sesión (= 3 skills)
 
 | Skill | Frecuencia | Qué hace | Resultado |
 |---|---|---|---|
-| **`goal-setup`** — crear (o reabrir) un objetivo | 1 por objetivo (tandas de 2–3 meses) | El entrenador recorre las fichas de **todas** las áreas activas para proponer el objetivo | `athlete/goals/`: prioridades, %, **rangos por área**, progresión, orden de las áreas |
-| **`goal-review`** — revisión y planificación | Periódica (la fija el atleta) | Conversación área por área → resumen de la semana → OK → planificación → OK → subida | `athlete/reviews/AAAA-MM-DD/` |
-| **`extra-session`** — consulta | A demanda del atleta | Pregunta **de qué área** es la consulta, se pone esa gorra y conversan | Lo decidido, escrito donde toca + entrada en el `LOG.md` del área |
+| **`ctai-setup`** — crear (o reabrir) un objetivo | 1 por objetivo (tandas de 2–3 meses) | El entrenador recorre las fichas de **todas** las áreas activas para proponer el objetivo | `athlete/goals/`: prioridades, %, **rangos por área**, progresión, orden de las áreas |
+| **`ctai-review`** — revisión y planificación | Periódica (la fija el atleta) | En **tres modos** que elige el atleta: ⚡ rápida (datos + notas → plan → un OK), 🗣️ normal (una ronda de preguntas → plan → cambios → OK), 🔍 completa (área por área → semana → OK → entrenos → OK → subida) | `athlete/reviews/AAAA-MM-DD/` + pestaña *Plan* de la web |
+| **`ctai-consult`** — consulta | A demanda del atleta | Pregunta **de qué área** es la consulta, se pone esa gorra y conversan | Lo decidido, escrito donde toca + entrada en el `LOG.md` del área |
 
 **Reglas comunes de las skills:**
 - **Conversación, no formularios.** Menús (`AskUserQuestion`) **solo** para aprobar (semana, plan, subida, objetivo) y para elegir entre opciones cerradas (p. ej. el área de una consulta).
@@ -51,14 +51,14 @@ El riesgo de un solo entrenador es mezclar áreas. Estas reglas lo evitan; las q
    1. Anunciar el área en el chat (p. ej. "🏊 Natación").
    2. **Releer la ficha entera** del área (y, al planificar, su `STANDARD.md` y `athlete/coaches/<area>/PREFERENCES.md`). **Nunca de memoria**, aunque se haya leído hace una hora.
    3. Trabajar el área y escribir su fichero.
-   4. Marcarla en la tabla de progreso del brief y **parar**: "¿algo más de <área> o seguimos?".
+   4. Marcarla en la tabla de progreso del brief y **parar**: "¿algo más de <área> o seguimos?". En `ctai-review` rápida y normal no se para: el ritual (anunciar, releer, escribir, marcar) se hace igual.
 2. **Se relee dos veces por área** en cada revisión: al revisarla y al planificar sus entrenos.
 3. **Cabecera de rol** en cada fichero de área de la revisión: `> Rol: <label> · ficha: \`system/roles/<area>.md\` · escribe en: <folder>, este fichero`. Si algo se escribe fuera de lo que dice la ficha, se ve (y el `check` lo exige).
 4. **Entre áreas, solo lo escrito.** Con la gorra de un área, lo que se toma de otra es lo que está en **su fichero** de la revisión, no lo que se recuerde de la conversación. Por eso cada área apunta las respuestas del atleta en su fichero **antes** de pasar a la siguiente.
 5. **Cada cosa en su sitio:** lo del atleta en un área va a su `folder`; lo común del atleta (`athlete/*.md`, `athlete/goals/`) solo con la **gorra de jefe** y su OK cuando cambia algo suyo; `system/` solo si la lección sirve a cualquiera.
 6. **Con la gorra de un área no se decide como jefe:** el área se revisa entera y dice lo que necesita; recortar, priorizar o dejar algo fuera se decide al montar la semana, con la gorra de jefe.
 7. **Se escribe en cuanto se acuerda**, no al final. Al cerrar cualquier skill, el entrenador enseña la **lista de ficheros que ha tocado**.
-8. **Commit + push al terminar cada fase** (o cada área en la fase 1). La sesión puede cortarse (límite de uso, máquina de la nube reciclada): lo subido no se pierde.
+8. **Commit + push a `main` al terminar cada fase** (o cada área en la fase 1). La sesión puede cortarse (límite de uso, máquina de la nube reciclada): lo subido no se pierde. **Siempre en `main`** (al empezar, `git checkout main && git pull`), nunca en ramas: la siguiente sesión arranca de `main` y lo que quede en otra rama no lo ve (ni el token de Garmin renovado). **Una sola sesión a la vez** (nube, PC o tarea programada).
 9. **Retomar:** si la conversación se corta o se resume, releer `00_BRIEF.md` (tabla de progreso) y la ficha del área en curso antes de seguir. Si la sesión va muy cargada, la planificación puede hacerse en una conversación nueva que retome desde el brief.
 
 **Reglas de siempre (no cambian):**
@@ -68,7 +68,7 @@ El riesgo de un solo entrenador es mezclar áreas. Estas reglas lo evitan; las q
 - **Solo se sube a Garmin con la gorra de jefe**, con `workouts.py upload` y tras OK explícito. **Borrar: nunca**, salvo petición explícita del atleta para esa cosa concreta.
 - Las actividades no planificadas **cuentan siempre como carga**.
 
-## 4. La revisión (`goal-review`)
+## 4. La revisión (`ctai-review`)
 
 ### Principio: el jefe diseña la semana, las áreas la rellenan
 
@@ -81,12 +81,22 @@ El riesgo de un solo entrenador es mezclar áreas. Estas reglas lo evitan; las q
 |---|---|---|---|
 | **0** | Jefe | `00_BRIEF.md` · `DATA.md` | Sincroniza **todo** el periodo (§8), diario, `LOG.md` de las áreas, recordatorio de pendientes, **conversación general** (ficha del jefe) y orden de las áreas. **Sin resumen de la semana**: datos, sensaciones y dudas. Respuestas **literales** |
 | **1** | Cada área, **en orden** (una pasada) | `NN_<area>.md` (`review_file` de la ficha) | **Feedback de la semana** (cómo fue · puntos fuertes · a mejorar, con números) y **conversa** con el atleta. Salud fija los **límites**. Si algo cambia lo de un área anterior, se corrige su fichero y se dice. Aún no se planifica |
-| **2** | Jefe | `05_WEEK.md` (+ HTML) | **Diseño de la semana**: esqueleto con límites de Salud, rangos del objetivo y disponibilidad. **OK del atleta** (menú) |
+| **2** | Jefe | `05_WEEK.md` | **Diseño de la semana**: esqueleto con límites de Salud, rangos del objetivo y disponibilidad. **OK del atleta** (menú) |
 | **3** | Cada área con huecos | sección *Entrenos* de su fichero + `specs/` | Rellena **solo sus huecos** con su `STANDARD.md` (releído). Tablas con `workouts.py table`. **El atleta las ve, las cambia o rebate al experto, y da el OK de los entrenos de esa área**. Las áreas sin huecos que planifican otra cosa (p. ej. Nutrición: menú y compra) lo hacen aquí |
-| **4** | Jefe | `06_PLAN.md` (+ HTML) | `workouts.py check` + checklist → **plan final** con el **resumen general** (cómo fue la semana y cómo va el objetivo) y todas las tablas. **OK de subida** (menú) |
+| **4** | Jefe | `06_PLAN.md` | `workouts.py check` + checklist → **plan final** con el **resumen general** (cómo fue la semana y cómo va el objetivo) y todas las tablas. **OK de subida** (menú) |
 | **5** | Jefe | — | `workouts.py upload` → revisión en la app → cierre (`GOALS`, `LEARNINGS`, `LESSONS`, carpetas de área) |
 
 Los números de fichero siguen el `order` de las fichas; si un objetivo cambia el orden, los nombres no cambian.
+
+### Modos (los elige el atleta al empezar)
+
+Las fases, las gorras y los ficheros son **los mismos en los tres**; cambia cuántas veces se para a conversar. Detalle en la skill `ctai-review`.
+
+- **⚡ Rápida:** sin conversación; se trabaja con los datos y las notas del buzón, con el estándar y la progresión del objetivo. Una parada: el OK del plan. Solo para antes si hay salud fuera de límites, una nota que pide una decisión o algo sin lo que no se puede planificar. No cambia el estándar, los rangos ni el objetivo.
+- **🗣️ Normal:** una ronda de preguntas al principio (todas en un mensaje), y después el plan entero de golpe; cambios y OK.
+- **🔍 Completa:** paradas en cada fase y en cada área (la tabla de arriba).
+
+En los tres: `check`, **OK explícito sobre las tablas completas** antes de subir, y `06_PLAN.md` con su **línea de estado** (`> Estado: ⏳ pendiente de tu OK` → `✅ aprobado y subido el …`), que la web enseña en la pestaña *Plan*.
 
 ### Plantilla fija de los ficheros de área
 
@@ -150,14 +160,14 @@ Si algo falla: gorra del área → releer su ficha y su `STANDARD.md` → rehace
 
 Con el estándar del objetivo por defecto, el atleta decide si lo sigue o lo cambia para esa semana: orden de las áreas, prioridades y %, mover entrenos, dejar un área fuera. Se pregunta en la conversación general (fase 0).
 
-## 5. Consultas (`extra-session`)
+## 5. Consultas (`ctai-consult`)
 
 - Al arrancar, **menú: ¿de qué área es la consulta?** (sale de `system/roles/` ∩ áreas activas; incluye "general / objetivo" = jefe).
 - El entrenador se pone **esa gorra** (relee la ficha) y conversan. Puede cambiar de gorra si la consulta toca otra área, con el mismo ritual (§3).
 - Al empezar, **sincroniza los datos** (`garmin_data.py sync`, §8).
 - **Con el OK del atleta, lo decidido se escribe en el momento** donde toca.
 - **Si afecta a entrenos ya subidos de la semana en curso**, se le dice y se le pregunta si se cambian ya (flujo completo: tabla → OK → subir) o en la próxima revisión. Nunca se queda sin avisar.
-- **Cambios grandes** (prioridades, rangos, objetivo) → `athlete/goals/GOALS.md`; si son de calado, proponer reabrir el objetivo con `goal-setup`.
+- **Cambios grandes** (prioridades, rangos, objetivo) → `athlete/goals/GOALS.md`; si son de calado, proponer reabrir el objetivo con `ctai-setup`.
 - **Registro:** entrada en el `LOG.md` del área: fecha · pregunta · respuesta/decisión · **ficheros cambiados** · efecto en la semana en curso. La siguiente revisión lo lee en la fase 0.
 
 ## 6. Del plan al reloj (subidas)
@@ -198,9 +208,9 @@ Propiedades:
 
 | Sesión | Quién sincroniza | Qué se lee |
 |---|---|---|
-| `goal-review` | El **jefe**, en la fase 0, para todo el periodo | El volcado del periodo en `athlete/reviews/AAAA-MM-DD/DATA.md`. **Todas las áreas parten de esa misma foto** |
-| `extra-session` | **El entrenador**, al empezar (rápido: solo baja lo nuevo) | Los datos al día. Para un detalle concreto, las herramientas de lectura del MCP |
-| `goal-setup` | El **jefe** | El histórico completo (tendencias largas) |
+| `ctai-review` | El **jefe**, en la fase 0, para todo el periodo | El volcado del periodo en `athlete/reviews/AAAA-MM-DD/DATA.md`. **Todas las áreas parten de esa misma foto** |
+| `ctai-consult` | **El entrenador**, al empezar (rápido: solo baja lo nuevo) | Los datos al día. Para un detalle concreto, las herramientas de lectura del MCP |
+| `ctai-setup` | El **jefe** | El histórico completo (tendencias largas) |
 
 Comandos (desde la raíz):
 ```
@@ -212,4 +222,4 @@ python scripts/analyze_swim.py athlete/data/raw/activities/<año>/<fecha>_<id>/s
 
 Estructura: `raw/daily/<año>/<fecha>/*.json` · `raw/activities/<año>/<fecha>_<id>/` (endpoints + `original.zip` con el FIT) · `raw/profile/<fecha>/` · `raw/scheduled/` · `normalized/{daily,activities,profile}.csv` · `state.json`. **Sin comprimir** (git ya comprime; así se pueden leer y buscar). ~200 MB/año en disco; ~25 MB/año en git.
 
-**Visualización:** una página propia (privada) generada desde `athlete/data/` — pendiente de diseñar con el atleta.
+**Visualización:** la web privada del atleta (`site/`, generada con `scripts/build_site.py` desde `athlete/data/` y el plan de la última revisión) en Cloudflare Pages, protegida con Cloudflare Access. **Cada push a `main` la reconstruye sola.** No se genera ningún HTML aparte. Montaje y cómo ampliarla: [`../site/README.md`](../site/README.md).

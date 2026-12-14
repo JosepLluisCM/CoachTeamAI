@@ -54,6 +54,29 @@ def pace(sec):  # segundos -> m:ss.s
     return f"{int(sec // 60)}:{sec % 60:04.1f}"
 
 
+def exercises(items):
+    """summarizedExerciseSets -> "Goblet squat 3×36 18 kg · Plank 2×45 s" (series×reps totales, peso máx;
+    sin reps, segundos por serie)."""
+    out = []
+    for e in items or []:
+        if not e.get("sets") or e.get("category") in ("WARM_UP", "UNKNOWN", None):
+            continue
+        name = (e.get("subCategory") or e["category"]).replace("_", " ").capitalize()
+        secs = round((e.get("duration") or 0) / 1000 / e["sets"])  # sin reps (planchas…): segundos por serie
+        txt = f"{name} {e['sets']}×{e['reps']}" if e.get("reps") else f"{name} {e['sets']}×{secs} s"
+        if e.get("maxWeight"):
+            txt += f" {e['maxWeight'] / 1000:g} kg"
+        if e.get("distance"):
+            txt += f" {e['distance']:g} m"
+        out.append(txt)
+    return " · ".join(out) or None
+
+
+def volume_kg(items):  # suma de peso×reps (Garmin en gramos)
+    v = sum(e.get("volume") or 0 for e in items or [])
+    return round(v / 1000) or None
+
+
 def habits(logs, status):
     # hábitos de cantidad (Mood 1-10): el valor va en details[].amount -> "Mood 7"
     return "; ".join(x["name"] + "".join(f" {d['amount']}" for d in x.get("details") or [] if "amount" in d)
@@ -309,6 +332,7 @@ ACTIVITY_FIELDS = [
     ("start_local", SUM, "startTimeLocal", None),
     ("type", SUM, "activityType.typeKey", None),
     ("name", SUM, "activityName", None),
+    ("notes", DTO, "description", None),  # nota que el atleta escribe en la actividad (app o web)
     ("event_type", SUM, "eventType.typeKey", None),
     ("location", SUM, "locationName", None),
     ("workout_id", SUM, "workoutId", None),
@@ -406,6 +430,8 @@ ACTIVITY_FIELDS = [
     ("sets", SUM, "activeSets", None),
     ("sets_total", SUM, "totalSets", None),
     ("reps", SUM, "totalReps", None),
+    ("exercises", SUM, "summarizedExerciseSets", exercises),  # ejercicio series×reps peso máx
+    ("volume_kg", SUM, "summarizedExerciseSets", volume_kg),
     # tiempo meteorológico
     ("w_temp_c", "weather", "temp", f2c),  # Garmin la da en °F
     ("w_feels_c", "weather", "apparentTemp", f2c),
@@ -593,7 +619,7 @@ DUP_ACTIVITY_DTO = re.compile(
     r"|verticalRatio|vigorousIntensityMinutes|waterEstimated|averagePower|startLatitude|startLongitude)$"
     r"|^(activityName|activityTypeDTO\.typeKey|eventTypeDTO\.typeKey|locationName|splitSummaries\[\].*"
     r"|isMultiSportParent|accessControlRuleDTO.*|timeZoneUnitDTO.*|userProfileId|connectIQMeasurements.*"
-    r"|metadataDTO\..*|summaryDTO\.minActivityLapDuration)$")
+    r"|metadataDTO\..*|summaryDTO\.(minActivityLapDuration|activeSets|totalExerciseReps))$")
 
 # Descartes por fichero: duplicados de otra fuente ya leída o datos sin valor (con el motivo).
 IGNORE_PATH = {
@@ -601,7 +627,7 @@ IGNORE_PATH = {
     "summary": re.compile(r"^(owner\w*|privacy\..*|splitSummaries\[\]\..*|minActivityLapDuration)$"),  # dueño, privacidad; tramos = split_summaries
     "body_composition": re.compile(r"^(dateWeightList\[\]\..*|totalAverage\.weight)$"),  # peso = weigh_ins
     "intensity_minutes": re.compile(r"^(endDayMinutes|startDayMinutes|moderateMinutes|vigorousMinutes)$"),  # = user_summary
-    "max_metrics": re.compile(r"^\[\]\.generic\.(vo2MaxValue|maxMetCategory)$"),  # redondeo del valor preciso
+    "max_metrics": re.compile(r"^\[\]\.generic\.(vo2MaxValue|maxMetCategory|sport|subSport)$"),  # redondeo del valor preciso; etiqueta del deporte
     "morning_training_readiness": re.compile(r"^timestamp$"),
     "respiration": re.compile(r"^(avgTomorrowSleepRespirationValue|avgWakingRespirationValue|highestRespirationValue"
                               r"|lowestRespirationValue|respirationAveragesValueDescriptorDTOList.*)$"),  # = user_summary / sueño
@@ -610,15 +636,16 @@ IGNORE_PATH = {
                         r"|wellnessEpochRespiration.*)$"),  # series, duplicados de hrv/user_summary, necesidad de mañana
     "spo2": re.compile(r"^spO2ValueDescriptorsDTOList.*$"),
     "user_summary": re.compile(r"^(displayName|latestSpo2|lowestSpo2|\w*DynamicFeedbackEvent\.(bodyBatteryLevel|feedbackShortType))$"),  # = spo2 / feedbackLongType
-    "training_status": re.compile(r"^mostRecentVO2Max\.\w+\.vo2MaxValue$"),  # redondeo del valor preciso
-    "weigh_ins": re.compile(r"^(dateWeightList\[\]\.date|totalAverage\.weight)$"),
+    "training_status": re.compile(r"^(mostRecentVO2Max\.\w+\.(vo2MaxValue|sport|subSport)"
+                                  r"|mostRecentTrainingStatus\.latestTrainingStatusData\.\*\.(sport|subSport))$"),  # redondeo; etiqueta del deporte
+    "weigh_ins": re.compile(r"^(dateWeightList\[\]\.(date|bmi)|totalAverage\.(weight|bmi))$"),  # IMC = body_composition
     "hrv": re.compile(r"^hrvReadings.*$"),  # serie nocturna
     "training_readiness": re.compile(r"^\[\]\.(?!score$|inputContext$).*$"),  # el detalle = morning_training_readiness
     # perfil: datos personales/formato duplicados en personal_information
     "user_profile": re.compile(r"^(userData\.(activityLevel|birthDate|firstDayOfWeek\..*|gender|golfDistanceUnit"
                                r"|heartRateFormat\..*|powerFormat\..*|height|weight|hydration\w*|hydrationContainers.*"
                                r"|lactateThresholdHeartRate|lactateThresholdSpeed|measurementSystem|timeFormat"
-                               r"|vo2MaxRunning|firstbeat\w*)|userSleep\.default\w*|userSleepWindows.*)$"),
+                               r"|vo2MaxRunning|firstbeat\w*)|userSleep\.\w+|userSleepWindows.*)$"),  # userSleep = horario único antiguo (ver sleep_window)
     "personal_information": re.compile(r"^(birthDate|gender|locale|timeZone|userInfo\.(?!age$).*)$"),
     "lactate_threshold": re.compile(r"^(power\.(origin|sport|weight|ftpCreateTime|weightCreateTime)"
                                     r"|speed_and_heart_rate\.(sequence|userProfilePK))$"),
@@ -716,6 +743,10 @@ def selftest() -> None:
     assert "[].c" in found
     assert IGNORE_FIELD.search("dailySleepDTO.sleepStartTimestampGMT") and not IGNORE_FIELD.search("hrvSummary.lastNightAvg")
     assert phrase("PRODUCTIVE_6") == "PRODUCTIVE" and tenth(70) == 7.0
+    sets = [{"category": "SQUAT", "subCategory": "GOBLET_SQUAT", "sets": 3, "reps": 36, "maxWeight": 18000, "volume": 648000},
+            {"category": "WARM_UP", "sets": 1, "reps": 0, "volume": 0},
+            {"category": "PLANK", "subCategory": "SIDE_PLANK", "sets": 4, "reps": 0, "duration": 120000.0}]
+    assert exercises(sets) == "Goblet squat 3×36 18 kg · Side plank 4×30 s" and volume_kg(sets) == 648 and exercises([]) is None
     cols = [f[0] for f in DAILY_FIELDS]
     assert len(cols) == len(set(cols)), "columna diaria repetida"
     cols = [f[0] for f in ACTIVITY_FIELDS]

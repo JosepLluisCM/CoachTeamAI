@@ -10,3 +10,6 @@
 __pycache__/
 .venv/
 *.log
+
+# Web generada (scripts/build_site.py)
+_site/

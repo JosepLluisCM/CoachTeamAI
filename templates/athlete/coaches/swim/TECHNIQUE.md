@@ -1,6 +1,6 @@
 # Técnica y anclas de natación
 
-> Lo lleva **Natación** (ficha `system/roles/swim.md`). Hilos técnicos, áreas de mejora, historial de anclas y tests. Se amplía sobre todo en `extra-session`.
+> Lo lleva **Natación** (ficha `system/roles/swim.md`). Hilos técnicos, áreas de mejora, historial de anclas y tests. Se amplía sobre todo en `ctai-consult`.
 
 ## Hilos técnicos abiertos
 

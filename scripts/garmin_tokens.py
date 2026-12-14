@@ -13,6 +13,7 @@ lo que hace que Garmin bloquee la IP (system/GARMIN_GOTCHAS.md).
 Uso (lo lanzan los hooks de .claude/settings.json; desde la raíz):
   uv run --project mcp python scripts/garmin_tokens.py unpack   # repo → ~/.garminconnect (si el del repo es más nuevo)
   uv run --project mcp python scripts/garmin_tokens.py pack     # ~/.garminconnect → repo (si el local es más nuevo)
+  uv run --project mcp python scripts/garmin_tokens.py pack --push   # además, commit + push a main de solo el .enc si cambió
   uv run --project mcp python scripts/garmin_tokens.py newkey   # clave nueva → fichero (nunca por pantalla)
   uv run --project mcp python scripts/garmin_tokens.py selftest
 """
@@ -20,6 +21,7 @@ Uso (lo lanzan los hooks de .claude/settings.json; desde la raíz):
 import base64
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -74,6 +76,35 @@ def sync(direction: str, enc: Path = ENC, local: Path | None = None) -> str:
     return "el token del repo ya es el más nuevo"
 
 
+def git(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=athlete.ROOT, capture_output=True, text=True)
+
+
+def push(enc: Path = ENC) -> str:
+    """Commit + push a main de solo el token cifrado, si tiene cambios sin subir.
+
+    Un token renovado que no llega a main está perdido: la siguiente sesión arranca de main con
+    la llave vieja, que Garmin ya ha anulado (rota en cada renovación) → login con contraseña.
+    Solo en main (la regla del repo: se trabaja siempre en main, una sesión a la vez).
+    """
+    rel = str(enc.relative_to(athlete.ROOT))
+    if not git("status", "--porcelain", "--", rel).stdout.strip():
+        return "sin cambios que subir"
+    branch = git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
+    if branch != "main":
+        return f"AVISO: estás en la rama '{branch}', no en main: el token renovado NO se ha subido"
+    # Solo este fichero (pathspec): lo demás que haya a medias no entra en el commit.
+    c = git("commit", "-m", "Token de Garmin renovado (automático)", "--", rel)
+    if c.returncode != 0:
+        return f"AVISO: no se pudo hacer commit del token: {c.stderr.strip() or c.stdout.strip()}"
+    for _ in range(2):
+        if git("push", "origin", "main").returncode == 0:
+            return "token commit + push a main"
+        git("fetch", "origin", "main")  # main avanzó (otra sesión, el público): se mezcla y se reintenta
+        git("merge", "--no-edit", "FETCH_HEAD")
+    return "AVISO: commit hecho pero el push a main ha fallado: hacer push a mano antes de cerrar"
+
+
 def selftest() -> None:
     import tempfile
     from cryptography.fernet import Fernet
@@ -104,6 +135,8 @@ def main() -> int:
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd in ("pack", "unpack"):
         print(f"garmin_tokens {cmd}: {sync(cmd)}")
+        if cmd == "pack" and "--push" in sys.argv[2:] and fernet():
+            print(f"garmin_tokens push: {push()}")
         return 0
     if cmd == "newkey":
         from cryptography.fernet import Fernet

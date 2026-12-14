@@ -15,6 +15,11 @@
 - **Los timestamps vienen en GMT/UTC** (inicios de body battery, strings y epochs `sleep_start`/`sleep_end` en ms). **Convertir a la zona horaria del atleta** (`athlete/athlete.toml` → `timezone`) antes de reportar una hora, con el cambio de horario incluido. Error típico: anunciar una "mejora de sueño" que era la hora en UTC.
   - Comprobación: el despertar local debe cuadrar con el inicio de los entrenos de primera hora.
 
+## Peso
+
+- **Las pesadas pueden subirse días después con fecha atrasada** (p. ej. el domingo se apunta la del miércoles). Con solo los 3 días de re-descarga no entraban nunca: el sync re-baja `weigh_ins` y `body_composition` de los **últimos 14 días** (`WEIGHT_REFETCH_DAYS` en `garmin_data.py`). Una pesada de hace más de 14 días se trae con `sync --since`. Sin esto, pueden faltar meses de pesadas sin que nada avise.
+- El peso del perfil (`profile.csv` → `weight_kg`) es el último valor, sin fecha: la serie buena es `daily.csv` → `weight_kg`.
+
 ## Sueño
 
 - **Noches editadas a mano** (columna `sleep_edit` = `manually_confirmed`; `enhanced_confirmed_final` = lo detectó el reloj): la ventana la puso el atleta y Garmin recalcula horas y fases con ella → **dato bueno, no corregir nada**. El sync re-baja los últimos 3 días, así que una edición hecha después del sync entra en el siguiente.
@@ -89,7 +94,7 @@
 ## MCP: despliegue y configuración
 
 - **Claude Code:** `.mcp.json` en la raíz → `uv run --directory mcp garmin-mcp` (ruta relativa: funciona en el PC y en la nube).
-- **Tokens:** variable `GARMINTOKENS` (carpeta; por defecto `~/.garminconnect`). En claro, nunca a git. Para la nube viajan **cifrados** en el repo privado: `athlete/garmin_tokens.enc`, clave en la variable `GARMIN_TOKENS_KEY` (entorno de la nube, nunca en el repo). Los hooks lo hacen solos: al empezar la sesión `scripts/garmin_tokens.py unpack`, al acabar cada turno `pack`; **gana siempre el más nuevo** (caducidad del token), así una copia vieja nunca pisa la buena. Si `pack` lo cambia, va en el commit de la sesión.
+- **Tokens:** variable `GARMINTOKENS` (carpeta; por defecto `~/.garminconnect`). En claro, nunca a git. Para la nube viajan **cifrados** en el repo privado: `athlete/garmin_tokens.enc`, clave en la variable `GARMIN_TOKENS_KEY` (entorno de la nube, nunca en el repo). Los hooks lo hacen solos: al empezar la sesión `scripts/garmin_tokens.py unpack`, al acabar cada turno `pack --push`; **gana siempre el más nuevo** (caducidad del token), así una copia vieja nunca pisa la buena. Si `pack` lo cambia, **el propio hook hace commit (solo de ese fichero) y push a `main`**: un token renovado que no llega a `main` está muerto para la siguiente sesión. Fuera de `main` no sube nada y lo avisa.
 - **Filtro de herramientas:** `GARMIN_DISABLED_TOOLS` (lista negra) o `GARMIN_ENABLED_TOOLS` (lista blanca, tiene prioridad), nombres separados por comas, en el `env` del servidor. Las herramientas de borrado siguen activas a propósito (solo se usan si el atleta lo pide).
 - `python-dotenv` es dependencia pero `load_dotenv()` está **comentado** en `mcp/src/garmin_mcp/__init__.py`: un `.env` no se carga solo.
 - **Empaquetado `.dxt`: aparcado y desfasado.** Replantear antes de empaquetar.
@@ -99,4 +104,4 @@
 - Garmin bloquea por huella TLS (Cloudflare); `garminconnect` 0.3.x lo esquiva con `curl_cffi`. **Si falla el login, lo primero es subir la versión de `garminconnect`** en `mcp/pyproject.toml` (Python ≥3.12).
 - **Tokens:** el de acceso dura ~30 h; la llave de renovación (`refresh_token`), **30 días**, y **rota en cada renovación** → hay que guardar la nueva cada vez y renovar al menos una vez cada <30 días (si no, toca login con contraseña).
 - **Login con contraseña = lo que Garmin limita** (429 *IP rate limited*). Un intento, sin bucles; ante un 429, parar y esperar horas. Funciona también desde centros de datos (nube de Anthropic), igual que la renovación.
-- **Un solo juego de tokens, una sesión a la vez:** el que viaja con el repo. Dos sesiones a la vez (PC y nube) renuevan cada una por su lado y una se queda con un token muerto → login con contraseña. Un PC sin `GARMIN_TOKENS_KEY` usa su propio juego, aparte.
+- **Un solo juego de tokens, una sesión a la vez:** el que viaja con el repo. Dos sesiones a la vez (PC y nube, dos en la nube, o una tarea programada) renuevan cada una por su lado y una se queda con un token muerto → login con contraseña. Por eso: **siempre en `main` y una sola sesión a la vez**. Un PC sin `GARMIN_TOKENS_KEY` usa su propio juego, aparte.

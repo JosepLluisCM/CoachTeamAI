@@ -8,8 +8,9 @@
 ## Revisión
 
 - Frecuencia y día (p. ej. semanal, los domingos).
-- Qué no se planifica por defecto (p. ej. el finde).
-- Formato que quiere ver (tablas, fichas HTML…).
+- Qué no se planifica por defecto (p. ej. el finde) y qué se hace si no avisa (p. ej. libre, sin preguntar).
+- Modo de revisión habitual (⚡ rápida · 🗣️ normal · 🔍 completa), si tiene uno.
+- Formato que quiere ver (tablas, resúmenes…).
 
 ## Comunicación
 

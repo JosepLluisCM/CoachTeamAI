@@ -1,6 +1,6 @@
 # Objetivos
 
-> Los **define el entrenador (gorra de jefe) con el atleta**, en tandas de **2–3 meses** (`goal-setup`), y se afinan semana a semana en cada revisión. Cada área cuelga sus metas de aquí.
+> Los **define el entrenador (gorra de jefe) con el atleta**, en tandas de **2–3 meses** (`ctai-setup`), y se afinan semana a semana en cada revisión. Cada área cuelga sus metas de aquí.
 > Al cerrar un objetivo: moverlo a *Histórico*, crear `archive/AAAA-MM_nombre/` con `PLAN.md` + `RETRO.md`, y volcar lo aprendido en `../LEARNINGS.md`.
 
 ## 🎯 Objetivo activo

@@ -24,6 +24,13 @@ distance_multiple = 25        # las distancias de los entrenos, múltiplo de est
 upload = true                 # false = este repo no sube nada a Garmin (solo lee); útil para pruebas en paralelo
 
 [calendar]
-name = ""                     # calendario de Google dedicado (vacío = sin calendario)
+# Opcional. Con id vacío no hay calendario: las skills se saltan todo lo del calendario.
+name = ""                     # calendario de Google dedicado
 id = ""                       # su id (lo da el conector de Google Calendar)
-write = true                  # false = este repo no crea ni cambia eventos (solo lee)
+write = false                 # true = crea y mueve eventos (solo si hay id); false = solo lee
+
+[site]
+# Metas que pinta la web (línea de meta en los gráficos). Opcional: sin un valor, no hay línea.
+# rhr_goal = 55               # FC en reposo, media 7 d (lpm), ≤
+# bedtime = "23:00"           # dormido antes de esta hora, noches de domingo a jueves
+# weekday_days = 4            # días entrenados de lunes a viernes

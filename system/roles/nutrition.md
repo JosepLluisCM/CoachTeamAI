@@ -53,7 +53,7 @@ No diseña entrenos. **Si el atleta lo quiere** (`athlete/coaches/nutrition/PREF
 
 `athlete/coaches/nutrition/` · `athlete/reviews/…/04b_nutrition.md`. Lo común (`athlete/HEALTH.md`, `PROFILE.md`, `goals/`…) solo con la gorra de jefe y el OK del atleta.
 
-## En `goal-setup` aporta
+## En `ctai-setup` aporta
 
 La meta de peso o composición del bloque, el ritmo razonable para llegar y las pautas base según el volumen previsto.
 

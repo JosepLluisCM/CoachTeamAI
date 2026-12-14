@@ -1,6 +1,7 @@
 # Gym — rutinas y guía de ejercicios
 
 > Lo lleva **Gym**. Las rutinas fijas del atleta y **cómo se hace cada ejercicio** (una frase + vídeo). Specs base en `routines/*.json`.
+> Se ve en la pestaña *Gym* de la web: un `##` por rutina y un `###` por ejercicio, que es lo que sale en el índice.
 
 ## Cómo elegir el peso (serie de prueba)
 

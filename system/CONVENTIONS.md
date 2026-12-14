@@ -13,7 +13,7 @@
 
 | Qué | Dónde |
 |---|---|
-| Configuración (deportes, prioridad, restricciones, piscina, zona horaria, calendario) | `athlete/athlete.toml` |
+| Configuración (deportes, prioridad, restricciones, piscina, zona horaria, calendario, metas de la web) | `athlete/athlete.toml` |
 | Quién es, horarios, lugares, material | `athlete/PROFILE.md` |
 | Lesiones, restricciones, anclas (CSS, FC…) | `athlete/HEALTH.md` |
 | Algo aprendido sobre el atleta | `athlete/LEARNINGS.md` |
@@ -42,7 +42,7 @@
 - Contenido en **castellano**; nombres de fichero/carpeta y código en **inglés** (sin tildes en rutas).
 - **Finales de línea: siempre LF** (`.gitattributes` / `.editorconfig` + hooks de `.claude/settings.json` con `scripts/fix_eol.py`).
 - **Nunca escribir secuencias de escape dentro de un comando inline** (`python -c`, heredocs): la shell las convierte en saltos reales y rompe el código. Para editar, la herramienta Edit o un script guardado. **Nunca `python -`** (cuelga el comando).
-- **Guardar sobre la marcha:** commit + push **al terminar cada fase** de una sesión (ver `TEAM.md` §3). Si la sesión se corta, la siguiente retoma desde lo subido.
+- **Guardar sobre la marcha:** commit + push **a `main`** **al terminar cada fase** de una sesión (ver `TEAM.md` §3). Si la sesión se corta, la siguiente retoma desde lo subido. **Siempre en `main` y una sola sesión a la vez.**
 
 ## 2. Relación con el atleta
 
@@ -64,7 +64,7 @@
 - **La app Garmin es la fuente de verdad.** Una lectura por API no demuestra que algo se ve bien en el reloj: subir y que el atleta lo revise en la app.
 - **Workflow de un entreno (todos los deportes):**
   1. Claude construye (sin subir), desde un **spec** con el builder del deporte.
-  2. Presenta la **tabla completa** con todos los campos visibles en la app (formato en el `STANDARD.md` del deporte; campo vacío = `-`). `scripts/workouts.py html` genera además una ficha legible desde los mismos specs.
+  2. Presenta la **tabla completa** con todos los campos visibles en la app (formato en el `STANDARD.md` del deporte; campo vacío = `-`).
   3. El atleta revisa. Si hay cambios → aplicar y **volver a pasar la tabla completa**, no solo el diff.
   4. **OK explícito** → subir y programar. **Solo con la gorra de jefe**, con `workouts.py upload` (exige el `check`; `TEAM.md` §6).
   5. El atleta lo revisa en la app → ok / ko (ko → volver al 3).
@@ -89,11 +89,12 @@ AAAA_WeekXX_sportN              ej.  2026_Week39_swim1   (semana del lunes 21-se
 - **Entrenos fijos sin fecha** (p. ej. un día mínimo que se queda en el reloj todo el bloque): `MIN_<deporte>`, subidos una vez y sin programar.
 - **Lo comprueba el código:** `scripts/workouts.py` rechaza cualquier nombre que no siga el formato, no cuadre con la fecha programada (semana y año ISO), lleve un sufijo que no es del deporte, venga sin fecha (salvo `MIN_`) o esté repetido en el lote. Las pruebas usan el prefijo `TEST_` y se borran tras revisarlas.
 
-## 4. Revisión (`goal-review`)
+## 4. Revisión (`ctai-review`)
 
-- **Periódica** (la frecuencia la fija el atleta), de **todo** lo hecho (todos los deportes + salud), con la skill `goal-review`.
+- **Periódica** (la frecuencia la fija el atleta), de **todo** lo hecho (todos los deportes + salud), con la skill `ctai-review`.
 - Volcar **todos** los datos en `athlete/reviews/AAAA-MM-DD/` (fecha del día de la revisión), no solo en el chat. Cada fichero acaba con un **resumen ejecutivo** numerado con 🔥 mejorando · 🟰 igual · ❄️ empeorando · 💯 extraordinario · ❌ sin datos frente al periodo anterior. Formato: `TEAM.md` §4.
-- **Parar en cada fase y preguntar.**
+- **Tres modos** (⚡ rápida · 🗣️ normal · 🔍 completa), que elige el atleta al empezar: cambia cuántas veces se para a conversar, no lo que se hace ni lo que se escribe (`TEAM.md` §4). En la completa, **parar en cada fase y preguntar**; en todos, OK explícito antes de subir.
+- El plan final (`06_PLAN.md`) se ve también en la **pestaña *Plan* de la web**, con su estado (⏳ pendiente de OK / ✅ aprobado y subido) y los planes de revisiones anteriores.
 - Al cerrar: ampliar `athlete/LEARNINGS.md` y `athlete/LESSONS.md` (y `system/LESSONS.md` si la lección sirve a cualquiera), y actualizar `athlete/goals/GOALS.md`.
 
 ## 5. Código (MCP y scripts)
@@ -105,16 +106,20 @@ AAAA_WeekXX_sportN              ej.  2026_Week39_swim1   (semana del lunes 21-se
 
 ## 6. Google Calendar
 
-- **Herramienta:** el conector **Google Calendar de claude.ai** (`mcp__claude_ai_Google_Calendar__*`). Sin código en el repo. Si en la sesión no aparece, **decirlo** y dejar la lista de eventos pendientes en el fichero de la sesión; nunca bloquea la revisión.
-- **Calendario:** uno dedicado (nombre e id en `athlete/athlete.toml` → `[calendar]`). Nunca el principal. Con `write = false`, solo se leen eventos (no se crea ni se cambia nada).
+- **Opcional.** Solo hay calendario si `athlete/athlete.toml` → `[calendar] id` no está vacío. Sin id, las skills **se saltan todo lo del calendario** (ni se propone ni se avisa).
+- **Herramienta:** el conector **Google Calendar de claude.ai** (sus herramientas se llaman `mcp__…Google_Calendar__*`; el prefijo cambia según dónde corra la sesión). Sin código en el repo. Si en la sesión no aparece, **decirlo** y dejar la lista de eventos pendientes en el fichero de la sesión; nunca bloquea la revisión.
+- **Calendario:** uno dedicado (nombre e id en `athlete/athlete.toml` → `[calendar]`). Nunca el principal. Se crean o cambian eventos solo con **id y `write = true`**; con `write = false`, solo se leen (no se crea ni se cambia nada).
 - **Subidas a Garmin:** con `athlete/athlete.toml` → `[garmin] upload = false`, el plan se hace entero pero no se sube nada (útil para probar el sistema en paralelo con otro).
 - **Qué va:** lo que diga `athlete/PREFERENCES.md`. Si no dice nada, proponer y preguntar.
 - **Hora:** la que dé el atleta o la de su disponibilidad (`athlete/PROFILE.md`); si no hay ninguna, **preguntar**; sin hora fija → evento de todo el día. Zona horaria de `athlete/athlete.toml`.
 - **Avisos:** ninguno por defecto. Si pide un recordatorio, solo en ese evento (`overrideReminders`), sin tocar los ajustes del calendario.
-- **Mismo OK que lo demás:** se proponen en lista (fecha · hora · título) y se crean **solo con su OK explícito** (en `goal-review`, el OK de subida los cubre si estaban en `06_PLAN`).
+- **Mismo OK que lo demás:** se proponen en lista (fecha · hora · título) y se crean **solo con su OK explícito** (en `ctai-review`, el OK de subida los cubre si estaban en `06_PLAN`).
 - **Sin duplicados:** antes de crear, listar los eventos de esas fechas; si ya existe, se actualiza.
 - **Nunca borrar eventos por iniciativa propia.** Mover o editar sí, dentro de un cambio acordado.
 
 ## 7. Canal de mensajes con el atleta
 
-En pausa: se definirá cómo hablar con el atleta fuera de las sesiones (antes, Telegram). Mientras tanto, `athlete/INBOX.md` se conserva como histórico.
+- **Del atleta al entrenador: pestaña *Notas* de la web privada** (`site/`, función `functions/api/notes.js`). El atleta escribe una nota (tipo: entreno, comida, salud, recordar, peso, otro; y el día al que se refiere; el **peso** va con un campo numérico y se guarda como `68,5 kg`, y la revisión lo sube a Garmin sin preguntar) y se añade al final de `athlete/INBOX.md` con un commit a `main` (con `[CF-Pages-Skip]`: la web lee el buzón en vivo, no hace falta reconstruirla).
+- **Las skills** leen lo nuevo del `INBOX.md` al empezar (desde la revisión anterior) y lo pasan a su sitio; lo ya contado ahí no se pregunta. El `INBOX.md` no se edita ni se borra.
+- **Seguridad:** la web y la función van detrás de Cloudflare Access; la función además exige uno de los emails permitidos (`ALLOWED_EMAILS`, separados por comas) y escribe con un token de GitHub limitado a este repo. Montaje: `site/README.md`.
+- **Del entrenador al atleta (avisos):** notificaciones de Claude al móvil (p. ej. el sync diario cuando falla).

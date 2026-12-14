@@ -49,7 +49,9 @@ Que el atleta gane la fuerza que necesita para su deporte principal y para preve
 
 `athlete/coaches/gym/` · `athlete/reviews/…/03_gym.md` · `athlete/reviews/…/specs/*_gym*.json`.
 
-## En `goal-setup` aporta
+**`ROUTINES.md` se ve en la pestaña *Gym* de la web** (la mira en el gimnasio, en el móvil): Markdown normal, un `##` por rutina y un `###` por ejercicio (el índice de arriba sale de ahí; un `###` que empieza tachado, `~~…~~`, es historia y no entra en el índice). Enlaces solo `https://`.
+
+## En `ctai-setup` aporta
 
 Frecuencia, volumen de partida, rangos, progresión y enfoque (calistenia, máquinas o mixto).
 

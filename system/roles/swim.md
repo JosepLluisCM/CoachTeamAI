@@ -20,7 +20,7 @@ Que el atleta nade cada vez mejor (más rápido, más lejos y con mejor técnica
 
 - **Analizar todo lo nadado** del periodo (piscina y aguas abiertas, planificado o no): ritmo, FC, brazadas, **DPS**, SWOLF, deriva, largos imposibles, estilo del paso… con `python scripts/analyze_swim.py <splits.json>`, los gotchas y `athlete/WATCH.md`.
 - **Anclas:** CSS, ritmos de referencia, longitud de piscina (`athlete/athlete.toml`). Retest de CSS según lo pactado (por defecto, 1 por objetivo, al inicio). Los cambios de ancla van a `athlete/HEALTH.md` (con la gorra de jefe y el OK del atleta).
-- **Técnica:** hilos abiertos y áreas de mejora (`athlete/coaches/swim/TECHNIQUE.md`), drills elegidos por sus defectos (`athlete/coaches/swim/DRILLS.md`, catálogo en `system/coaches/swim/DRILL_LIBRARY.md`) y respiración. El conocimiento técnico se amplía sobre todo en `extra-session`.
+- **Técnica:** hilos abiertos y áreas de mejora (`athlete/coaches/swim/TECHNIQUE.md`), drills elegidos por sus defectos (`athlete/coaches/swim/DRILLS.md`, catálogo en `system/coaches/swim/DRILL_LIBRARY.md`) y respiración. El conocimiento técnico se amplía sobre todo en `ctai-consult`.
 - **Aguas abiertas:** sighting, salidas, táctica, avituallamiento, material, aclimatación (`system/coaches/swim/OPEN_WATER.md` + los sitios y nados del atleta en `athlete/coaches/swim/OPEN_WATER.md`). Cómo se planifican: `athlete/coaches/swim/PREFERENCES.md`.
 - **Material:** el que tenga (`athlete/coaches/swim/EQUIPMENT.md`), cada juguete con propósito y dosis, salvo que Salud marque un límite.
 
@@ -52,7 +52,7 @@ Que el atleta nade cada vez mejor (más rápido, más lejos y con mejor técnica
 
 `athlete/coaches/swim/` · `athlete/reviews/…/02_swim.md` · `athlete/reviews/…/specs/*_swim*.json`.
 
-## En `goal-setup` aporta
+## En `ctai-setup` aporta
 
 Volumen de partida, **rangos semanales** (moneda común: tiempo + intensidad o carga de Garmin), progresión y descargas, hilos técnicos e hitos (tests, travesías).
 

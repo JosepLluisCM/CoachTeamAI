@@ -44,7 +44,7 @@ Todo `athlete/coaches/sports/` · todas las actividades que no son de otras áre
 
 `athlete/coaches/sports/` · `athlete/reviews/…/04_sports.md` · `athlete/reviews/…/specs/*_run*.json` o `*_trail*.json` (solo si se pidió).
 
-## En `goal-setup` aporta
+## En `ctai-setup` aporta
 
 Cómo contar el ocio en el presupuesto de carga (cuánto margen dejarle) y las reglas de convivencia (p. ej. nada de piernas duras antes de una sesión clave).
 

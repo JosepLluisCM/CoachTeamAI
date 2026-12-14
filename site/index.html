@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CoachTeamAI</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏊</text></svg>">
+<script>
+  // Tema antes de pintar nada (sin parpadeo): el guardado o el del sistema.
+  document.documentElement.dataset.theme = localStorage.getItem("theme") ||
+    (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>CoachTeamAI <small id="who"></small></h1>
+  <nav class="tabs" id="tabs">
+    <a href="#estado">Estado</a>
+    <a href="#plan">Plan</a>
+    <a href="#natacion">Natación</a>
+    <a href="#sueno">Sueño</a>
+    <a href="#carga">Carga</a>
+    <a href="#cuerpo">Cuerpo</a>
+    <a href="#gym" id="tab-gym" hidden>Gym</a>
+    <a href="#notas">Notas</a>
+  </nav>
+  <button class="icon-btn" id="theme" type="button" title="Tema claro / oscuro"></button>
+</header>
+<main>
+  <div class="filters" id="filters">
+    <span class="lbl">Rango</span>
+    <div class="seg" id="ranges">
+      <button type="button" data-d="7">7 días</button>
+      <button type="button" data-d="30">30 días</button>
+      <button type="button" data-d="90">90 días</button>
+      <button type="button" data-d="180">6 meses</button>
+      <button type="button" data-d="0">Todo</button>
+    </div>
+    <span class="hint">arrastra o usa la rueda sobre un gráfico para hacer zoom</span>
+  </div>
+  <div id="view"></div>
+</main>
+<footer id="foot"></footer>
+<script src="vendor/echarts.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

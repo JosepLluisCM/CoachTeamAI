@@ -1,9 +1,9 @@
 ---
-name: extra-session
-description: Consulta extra fuera de la revisión, sobre el área que elija el atleta (salud, natación, gym, deportes, nutrición… o general/objetivo). Úsala cuando el atleta diga "extra-session", "consulta", "quiero hablar de natación/salud/gym/deportes", "tengo una duda sobre…", o quiera dar contexto o ampliar el conocimiento de un área fuera de la revisión.
+name: ctai-consult
+description: Consulta extra fuera de la revisión, sobre el área que elija el atleta (salud, natación, gym, deportes, nutrición… o general/objetivo). Úsala cuando el atleta diga "ctai-consult", "consulta", "quiero hablar de natación/salud/gym/deportes", "tengo una duda sobre…", o quiera dar contexto o ampliar el conocimiento de un área fuera de la revisión.
 ---
 
-# `extra-session` — consulta
+# `ctai-consult` — consulta
 
 Un solo entrenador: pregunta **de qué área es la consulta**, se pone **esa gorra** (su ficha de `system/roles/`) y conversan. Marco completo: `system/TEAM.md` §5 y §3 (**manda sobre esta skill** si discrepan).
 
@@ -28,10 +28,10 @@ Un solo entrenador: pregunta **de qué área es la consulta**, se pone **esa gor
    - lo del atleta en el área → su carpeta (`folder` de la ficha);
    - lo común del atleta (`athlete/*.md`, `athlete/goals/`) → con la gorra de jefe;
    - "recuerda X" → el doc que toque según `CONVENTIONS.md`;
-   - algo que sirve a cualquier atleta (método, tecnología) → `system/` y proponerlo con `proponer-mejora`.
+   - algo que sirve a cualquier atleta (método, tecnología) → `system/` y proponerlo con `ctai-contribute`.
 7. **Si afecta a la semana en curso** (entrenos ya subidos o programados), díselo y pregúntale: ¿se cambian ya (flujo completo: spec → tabla → OK → `workouts.py upload`) o en la próxima revisión? Nunca lo dejes sin avisar.
-8. **Si sale algo con fecha** (cita, entreno movido o nuevo), propón el evento de calendario y, con su OK, créalo o muévelo (`CONVENTIONS.md` §6).
-9. **Si es un cambio de calado** (prioridades, rangos, el objetivo), va a `athlete/goals/GOALS.md`; si lo es mucho, propón reabrir el objetivo con `/goal-setup`.
+8. **Si sale algo con fecha** (cita, entreno movido o nuevo) **y hay calendario** (`[calendar]` con `id` y `write = true`), propón el evento de calendario y, con su OK, créalo o muévelo (`CONVENTIONS.md` §6).
+9. **Si es un cambio de calado** (prioridades, rangos, el objetivo), va a `athlete/goals/GOALS.md`; si lo es mucho, propón reabrir el objetivo con `/ctai-setup`.
 
 ## Paso 3 — Cierre
 

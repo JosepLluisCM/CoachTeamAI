@@ -20,7 +20,7 @@ def config(optional: bool = False) -> dict:
     if not TOML.exists():
         if optional:
             return {}
-        raise SystemExit("Falta athlete/athlete.toml: copia templates/athlete/ a athlete/ (lo hace la skill goal-setup).")
+        raise SystemExit("Falta athlete/athlete.toml: copia templates/athlete/ a athlete/ (lo hace la skill ctai-setup).")
     return tomllib.loads(TOML.read_text(encoding="utf-8"))
 
 

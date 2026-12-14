@@ -36,7 +36,7 @@ Una fila por **cada paso tal como aparece en la app**, incluidos Rest y grupos R
 - **Nota** — lo que se ve en el reloj, o `-`.
 - **Sin nomenclatura interna** (nada de IDs, m/s crudos…). **Campo vacío = `-`**, nunca se omite la columna.
 
-Al final: **distancia total** y **resumen del material**. `scripts/workouts.py html` da la misma información en una ficha legible.
+Al final: **distancia total** y **resumen del material**.
 
 ## Estructura de cada sesión — 4 partes
 

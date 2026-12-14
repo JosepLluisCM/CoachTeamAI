@@ -10,7 +10,7 @@ spec_sports: <sport del builder>        # vacío = no planifica entrenos
 
 # <Nombre> — ficha de rol (plantilla genérica)
 
-> **Ficha genérica para un deporte que aún no tiene la suya.** Copiarla a `system/roles/<id>.md`, rellenar la cabecera y adaptar cada sección. Funciona desde el primer día con lo de abajo; se afina con el uso. Si la ficha sirve a otros atletas, "proponer mejora" la sube al repo público.
+> **Ficha genérica para un deporte que aún no tiene la suya.** Copiarla a `system/roles/<id>.md`, rellenar la cabecera y adaptar cada sección. Funciona desde el primer día con lo de abajo; se afina con el uso. Si la ficha sirve a otros atletas, `ctai-contribute` la sube al repo público.
 > Las reglas comunes a todas las áreas están en `system/TEAM.md` §3.
 
 ## Misión
@@ -47,7 +47,7 @@ Todo `athlete/coaches/<id>/` (`PREFERENCES.md`, `EQUIPMENT.md`, `LOG.md`) · `sy
 
 `athlete/coaches/<id>/` · `athlete/reviews/…/<NN>_<id>.md` · `athlete/reviews/…/specs/`.
 
-## En `goal-setup` aporta
+## En `ctai-setup` aporta
 
 Volumen de partida, rangos semanales (tiempo + intensidad o carga), progresión, descargas e hitos.
 

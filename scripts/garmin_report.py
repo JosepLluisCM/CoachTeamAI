@@ -213,13 +213,17 @@ def section_activities(acts):
                "w_temp_c", "w_feels_c", "w_humidity", "w_wind_kmh", "w_wind_dir", "gear"])
     if groups.get("fuerza"):
         print("### Fuerza\n")
-        table(groups["fuerza"], ["start_local", "name", "duration_min", "sets", "sets_total", "reps", "avg_hr"])
+        table(groups["fuerza"], ["start_local", "name", "duration_min", "sets", "sets_total", "reps", "volume_kg", "avg_hr"])
         for a in groups["fuerza"]:
             strength_detail(a)
     if groups.get("otros"):
         print("### Otras actividades\n")
         table(groups["otros"], ["start_local", "type", "name", "duration_min", "avg_hr", "training_load",
                                 "stress_avg", "resp_avg", "location"])
+    noted = [a for a in acts if a.get("notes")]
+    if noted:  # lo que el atleta escribe en la actividad (app o web): literal
+        print("### Notas del atleta en las actividades\n")
+        print("\n".join(f"- {a['start_local'][:10]} {a['name']}: «{a['notes']}»" for a in noted) + "\n")
 
 
 def swim_line(a: dict) -> str | None:

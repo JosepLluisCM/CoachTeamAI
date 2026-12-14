@@ -69,7 +69,7 @@ Tabla por sesión (la genera `scripts/workouts.py table`):
 
 - **Sencillez:** pocos ejercicios (≤6) y **los mismos durante semanas**. Nada nuevo que tenga que buscar antes de entrenar.
 - **Cada nota de paso explica el ejercicio en una frase** que se entiende en el reloj sin mirar nada más.
-- **Todo ejercicio programado lleva un vídeo** que explique la técnica (en la guía de rutinas del atleta y en el plan HTML). Ejercicio nuevo sin vídeo = no se programa.
+- **Todo ejercicio programado lleva un vídeo** que explique la técnica (en la guía de rutinas del atleta y en el plan). Ejercicio nuevo sin vídeo = no se programa.
 - **Volumen bajo al principio**; rampa de esfuerzo (RPE 6 → 7), sin fallo el primer mes. Después, **progresión doble** (primero repeticiones, luego peso).
 - **Convivencia:** nunca cargar lo que el deporte principal necesita fresco el día antes de su sesión de calidad (la regla concreta la fija el objetivo).
 - Descansos orientativos: 60–90 s en fuerza, 30–45 s en isométricos. **Descanso tras el calentamiento** (para preparar el material) si el atleta lo pide.

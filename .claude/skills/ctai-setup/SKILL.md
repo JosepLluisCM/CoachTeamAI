@@ -1,9 +1,9 @@
 ---
-name: goal-setup
-description: Creación de un objetivo nuevo (tandas de 2–3 meses) recorriendo todas las áreas, o reapertura del objetivo en curso. También la puesta en marcha de un atleta nuevo (primera vez). Úsala cuando el atleta diga "nuevo objetivo", "goal-setup", "definir el objetivo", "empezar un bloque nuevo", "reabrir el objetivo" o "empezar". Un solo entrenador: gorra de jefe y, por turnos, la de cada área (fichas de rol).
+name: ctai-setup
+description: Creación de un objetivo nuevo (tandas de 2–3 meses) recorriendo todas las áreas, o reapertura del objetivo en curso. Úsala cuando el atleta diga "nuevo objetivo", "ctai-setup", "definir el objetivo", "empezar un bloque nuevo" o "reabrir el objetivo". Un solo entrenador: gorra de jefe y, por turnos, la de cada área (fichas de rol).
 ---
 
-# `goal-setup` — crear (o reabrir) un objetivo
+# `ctai-setup` — crear (o reabrir) un objetivo
 
 **Un solo entrenador.** La sesión lleva la **gorra de jefe** (`system/roles/head.md`) y, para la propuesta de cada área, **la gorra de esa área** (su ficha). No se lanzan subagentes.
 
@@ -21,20 +21,16 @@ Resultado: **el objetivo escrito en `athlete/goals/GOALS.md`**, que será el mar
 
 ## Paso 0 — Modo y preparación (gorra de jefe)
 
-1. **¿Atleta nuevo?** Si no existe `athlete/` (o le falta `athlete.toml`): **primera vez**.
-   - Copia `templates/athlete/` a `athlete/` (nunca sobrescribas un fichero que ya exista).
-   - Rellena con él **`athlete/athlete.toml`** (deportes, prioridad, restricciones, piscina, zona horaria, calendario, primer día de datos), `PROFILE.md` y `HEALTH.md`, conversando.
-   - Por cada área activa sin carpeta, créala desde `templates/athlete/coaches/` (`_sport/` si es un deporte sin plantilla propia); por cada deporte sin ficha de rol, crea `system/roles/<id>.md` desde `_generic.md`.
-   - Conexión con Garmin: `README.md` del repo (tokens; **un solo login**).
-   - Sigue con el paso 1 como **nuevo objetivo**.
-2. **Menú:** ¿**nuevo objetivo** o **reabrir el objetivo en curso**? Si reabre: ¿qué ha cambiado y **qué áreas afecta** (multiselección)? En modo reabrir, los pasos 2–3 se hacen solo con esas áreas.
-3. **Lee** `system/roles/head.md` y lo que manda leer, y la `RETRO.md` del último objetivo cerrado.
-4. **Sincroniza los datos** y saca el histórico reciente (desde la raíz):
+**Esta skill solo define el objetivo.** La puesta en marcha técnica (carpeta `athlete/`, `athlete.toml`, conexión con Garmin, web…) **no es suya**: la hace el atleta por su cuenta. Si falta `athlete/` o `athlete.toml`, díselo y **para**.
+
+1. **Menú:** ¿**nuevo objetivo** o **reabrir el objetivo en curso**? Si reabre: ¿qué ha cambiado y **qué áreas afecta** (multiselección)? En modo reabrir, los pasos 2–3 se hacen solo con esas áreas.
+2. **Lee** `system/roles/head.md` y lo que manda leer, y la `RETRO.md` del último objetivo cerrado.
+3. **Sincroniza los datos** y saca el histórico reciente (desde la raíz):
    ```
    uv run --project mcp python scripts/garmin_data.py sync
    uv run --project mcp python scripts/garmin_data.py report <hace ~8 semanas> <hoy> --out athlete/goals/drafts/<hoy>_DATA.md
    ```
-5. **Si hay un objetivo activo que se cierra:** propón cerrarlo antes (paso 5).
+4. **Si hay un objetivo activo que se cierra:** propón cerrarlo antes (paso 5).
 
 ## Paso 1 — Entrevista con el atleta (gorra de jefe)
 
@@ -54,7 +50,7 @@ Para cada área que entre, **en orden** (`order` de las fichas; Salud primero, s
 
 1. **Ritual:** anuncia el área y **relee entera su ficha** y su carpeta.
 2. Lee lo que ya dejaron en el borrador las áreas anteriores.
-3. Prepara la propuesta del área ("En `goal-setup` aporta" de su ficha):
+3. Prepara la propuesta del área ("En `ctai-setup` aporta" de su ficha):
    - **volumen de partida** y **rangos semanales en moneda común** (tiempo + intensidad o carga de Garmin);
    - **progresión** a lo largo del bloque y **descargas**;
    - **riesgos y restricciones** (Salud: además, el **margen** que dan el sueño y las biométricas);
@@ -75,7 +71,7 @@ Consolida y presenta, siguiendo la plantilla de `GOALS.md`:
 - **métricas**, tests e hitos;
 - restricciones específicas.
 
-Escríbela en `athlete/goals/drafts/<hoy>_PROPOSAL.md`, autocontenida y con fechas (no números de semana), y genera el HTML al lado (`scripts/md_to_html.py`). Ajústala con él. **Menú:** aprobar / cambiar. No escribas el objetivo definitivo sin su OK.
+Escríbela en `athlete/goals/drafts/<hoy>_PROPOSAL.md`, autocontenida y con fechas (no números de semana). Ajústala con él. **Menú:** aprobar / cambiar. No escribas el objetivo definitivo sin su OK.
 
 ## Paso 4 — Escribir
 
@@ -84,7 +80,7 @@ Escríbela en `athlete/goals/drafts/<hoy>_PROPOSAL.md`, autocontenida y con fech
 - Si el objetivo cambia lo pactado en un área, **gorra de esa área** → su carpeta (`PREFERENCES.md`…).
 - `athlete/*` → lo que haya cambiado (disponibilidad, restricciones, anclas, `athlete.toml`).
 - Marca el borrador de `athlete/goals/drafts/` como aprobado (se conserva como registro).
-- **Calendario** (`CONVENTIONS.md` §6): propón los eventos del objetivo y, con su OK, créalos.
+- **Calendario** (solo si `[calendar]` tiene `id` y `write = true`; `CONVENTIONS.md` §6): propón los eventos del objetivo y, con su OK, créalos.
 
 ## Paso 5 — Cierre del objetivo anterior (si lo hay)
 
@@ -93,4 +89,4 @@ Escríbela en `athlete/goals/drafts/<hoy>_PROPOSAL.md`, autocontenida y con fech
 
 ## Paso 6 — Siguiente paso
 
-**Lista de ficheros tocados**, recordatorio de que la primera revisión (`/goal-review`) planificará la primera semana con este marco, y commit + push.
+**Lista de ficheros tocados**, recordatorio de que la primera revisión (`/ctai-review`) planificará la primera semana con este marco, y commit + push.

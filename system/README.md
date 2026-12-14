@@ -37,7 +37,7 @@ athlete/                     ← (copia privada) lo del atleta; forma en templat
 ├── WATCH.md                 ← fallos y ajustes de SU reloj
 ├── LESSONS.md               ← el registro fechado de errores del proceso con él
 ├── JOURNAL.md               ← diario de sensaciones que escribe el atleta tras entrenar
-├── INBOX.md                 ← buzón de mensajes del atleta (canal en pausa)
+├── INBOX.md                 ← buzón: notas del atleta desde la web (pestaña Notas)
 ├── goals/                   ← GOALS.md · drafts/ · archive/<AAAA-MM_nombre>/ (PLAN.md + RETRO.md)
 ├── reviews/AAAA-MM-DD/      ← cada revisión: 00_BRIEF · NN_<area> · 05_WEEK · 06_PLAN · DATA · specs/
 ├── coaches/<area>/          ← lo suyo de cada área: LOG.md (consultas) · PREFERENCES.md · EQUIPMENT.md · …
@@ -45,7 +45,8 @@ athlete/                     ← (copia privada) lo del atleta; forma en templat
 ```
 
 Fuera de `system/` y `athlete/`:
-- `scripts/` — `garmin_data.py` (datos), `workouts.py` (tablas, `check` de la revisión y subida desde spec), `analyze_swim.py` (brazadas/DPS)…
+- `scripts/` — `garmin_data.py` (datos), `workouts.py` (tablas, `check` de la revisión y subida desde spec), `analyze_swim.py` (brazadas/DPS), `build_site.py` (la web) + `mdlite.py` (Markdown → HTML para la pestaña *Plan*)…
+- `site/` — la web privada del atleta (visor de gráficos y estado, y pestaña *Notas*; Cloudflare Pages): [`../site/README.md`](../site/README.md). `functions/api/notes.js` — la función de la web que guarda las notas en `athlete/INBOX.md`.
 - `mcp/` — servidor MCP de Garmin; [`mcp/docs/SWIM_MAPPINGS.md`](../mcp/docs/SWIM_MAPPINGS.md) = enums de natación.
 
 ## Qué leer, según la gorra

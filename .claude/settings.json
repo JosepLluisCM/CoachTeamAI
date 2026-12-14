@@ -33,8 +33,8 @@
           },
           {
             "type": "command",
-            "command": "[ -n \"$GARMIN_TOKENS_KEY\" ] && cd \"$CLAUDE_PROJECT_DIR\" && uv run -q --project mcp python scripts/garmin_tokens.py pack || true",
-            "timeout": 60
+            "command": "[ -n \"$GARMIN_TOKENS_KEY\" ] && cd \"$CLAUDE_PROJECT_DIR\" && uv run -q --project mcp python scripts/garmin_tokens.py pack --push || true",
+            "timeout": 90
           }
         ]
       }
